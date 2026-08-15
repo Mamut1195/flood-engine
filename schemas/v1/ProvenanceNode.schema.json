@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "Origin": {
+      "description": "Closed origin vocabulary supplied explicitly at the domain boundary.",
+      "enum": [
+        "observed",
+        "imported",
+        "derived",
+        "inferred",
+        "assumed",
+        "calibrated",
+        "user_adopted"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "ProvenanceNodeKind": {
+      "description": "Kinds of entities that may appear in the in-memory provenance DAG.",
+      "enum": [
+        "source_reference",
+        "observation",
+        "derived_dataset",
+        "engineering_parameter",
+        "engineering_decision",
+        "input_definition",
+        "resolved_input_snapshot",
+        "method_invocation",
+        "calculation_result"
+      ],
+      "title": "ProvenanceNodeKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One explicitly identified entity in a provenance graph.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/ProvenanceNodeKind"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label"
+    },
+    "node_id": {
+      "title": "Node Id",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/Origin"
+    },
+    "reference_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Reference Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "node_id",
+    "kind",
+    "origin"
+  ],
+  "title": "ProvenanceNode",
+  "type": "object"
+}

@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "MethodInputSpec": {
+      "additionalProperties": false,
+      "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``.",
+      "properties": {
+        "input_id": {
+          "title": "Input Id",
+          "type": "string"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_id",
+        "quantity"
+      ],
+      "title": "MethodInputSpec",
+      "type": "object"
+    },
+    "MethodOutputSpec": {
+      "additionalProperties": false,
+      "description": "One declared output of a method contract.",
+      "properties": {
+        "output_id": {
+          "title": "Output Id",
+          "type": "string"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "output_id",
+        "quantity"
+      ],
+      "title": "MethodOutputSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable input/output contract for one method identity.\n\nEvery declared input is required by definition. The project contract does\nnot allow a method to return a valid value while a mandatory parameter is\nmissing, and this foundation deliberately has no optional default that\ncould hide that rule. An absent input is expressed through the lifecycle\n``Missingness`` vocabulary, never through a silent default.",
+  "properties": {
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/MethodInputSpec"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "method_id": {
+      "title": "Method Id",
+      "type": "string"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/MethodOutputSpec"
+      },
+      "title": "Outputs",
+      "type": "array"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "method_id",
+    "version",
+    "inputs",
+    "outputs"
+  ],
+  "title": "MethodContract",
+  "type": "object"
+}

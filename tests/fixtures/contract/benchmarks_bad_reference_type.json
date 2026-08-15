@@ -1,0 +1,14 @@
+{
+  "manifests": [
+    {
+      "manifest_id": "foundation_structural_bad_reference",
+      "quantity": "duration",
+      "reference_type": "blog_post",
+      "source": "fixture-reference-synthetic",
+      "tolerance": {
+        "relative": 0.01,
+        "reason": "Synthetic fixture exercising the closed reference vocabulary."
+      }
+    }
+  ]
+}

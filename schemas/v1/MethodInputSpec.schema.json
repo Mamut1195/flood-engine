@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``.",
+  "properties": {
+    "input_id": {
+      "title": "Input Id",
+      "type": "string"
+    },
+    "quantity": {
+      "title": "Quantity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "input_id",
+    "quantity"
+  ],
+  "title": "MethodInputSpec",
+  "type": "object"
+}

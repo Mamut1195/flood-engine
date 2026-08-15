@@ -1,0 +1,5 @@
+# Synthetic YAML fixture: the foundation loader must report this format as
+# unsupported instead of approximating a parse.
+entries:
+  - metadata:
+      method_id: foundation.yaml_example

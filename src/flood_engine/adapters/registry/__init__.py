@@ -1,1 +1,1 @@
-"""Structural namespace only; no runtime API is defined in I-02."""
+"""Registry file adapter: external documents become in-memory registry values."""

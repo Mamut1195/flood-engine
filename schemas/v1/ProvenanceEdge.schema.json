@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "description": "A directed upstream-to-downstream provenance relationship.",
+  "properties": {
+    "downstream_id": {
+      "title": "Downstream Id",
+      "type": "string"
+    },
+    "upstream_id": {
+      "title": "Upstream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "upstream_id",
+    "downstream_id"
+  ],
+  "title": "ProvenanceEdge",
+  "type": "object"
+}

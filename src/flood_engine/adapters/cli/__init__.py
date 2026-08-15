@@ -1,1 +1,1 @@
-"""Structural namespace only; no runtime API is defined in I-02."""
+"""Command-line adapter: composition, presentation, and schema artifact writing."""

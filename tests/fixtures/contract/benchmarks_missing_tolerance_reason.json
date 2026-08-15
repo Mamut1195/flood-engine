@@ -1,0 +1,14 @@
+{
+  "manifests": [
+    {
+      "manifest_id": "foundation_structural_unjustified",
+      "quantity": "duration",
+      "reference_type": "analytical",
+      "source": "fixture-reference-synthetic",
+      "tolerance": {
+        "relative": 0.01,
+        "reason": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "description": "A structured, immutable, non-scientific domain diagnostic.\n\n``source`` is optional because this foundation has no adopted scientific\nsource. A future method may provide a source or clause explicitly; this\nmodel never invents one from a diagnostic code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/FoundationDiagnosticCode"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "remediation"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "FoundationDiagnosticCode": {
+      "description": "Closed set of stable, non-scientific foundation diagnostic codes.",
+      "enum": [
+        "FE-UNIT-001",
+        "FE-UNIT-002",
+        "FE-REGISTRY-001",
+        "FE-SCHEMA-001",
+        "FE-PROVENANCE-001",
+        "FE-BOUNDARY-001"
+      ],
+      "title": "FoundationDiagnosticCode",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "Closed diagnostic severity vocabulary from the foundation design.",
+      "enum": [
+        "fatal",
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Ordered immutable diagnostics with a non-suppressing fatal gate.",
+  "properties": {
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "title": "DiagnosticCollection",
+  "type": "object"
+}

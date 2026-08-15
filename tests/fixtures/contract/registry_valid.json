@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.example_a",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic foundation example A",
+        "status": "candidate",
+        "limitations": [
+          "Synthetic structural fixture without scientific content."
+        ]
+      },
+      "contract": {
+        "method_id": "foundation.example_a",
+        "version": "1",
+        "inputs": [
+          {"input_id": "flow_length", "quantity": "length"}
+        ],
+        "outputs": [
+          {"output_id": "travel_time", "quantity": "duration"}
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "method_id": "foundation.example_b",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic foundation example B",
+        "status": "sourced",
+        "references": [
+          {
+            "reference_id": "fixture-reference-b",
+            "citation": "Synthetic in-memory fixture reference."
+          }
+        ]
+      },
+      "contract": {
+        "method_id": "foundation.example_b",
+        "version": "1",
+        "inputs": [
+          {"input_id": "slope", "quantity": "dimensionless"}
+        ],
+        "outputs": [
+          {"output_id": "velocity", "quantity": "speed"}
+        ]
+      }
+    }
+  ]
+}

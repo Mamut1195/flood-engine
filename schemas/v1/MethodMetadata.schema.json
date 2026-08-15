@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "MethodStatus": {
+      "description": "Validation states declared by the project's scientific roadmap.\n\nThe sequence ``candidate -> sourced -> specified -> implemented ->\nverified -> validated`` is the documented state machine. A state is\nsupplied by the caller and never inferred from a method name, a result,\nor the presence of code.",
+      "enum": [
+        "candidate",
+        "sourced",
+        "specified",
+        "implemented",
+        "verified",
+        "validated"
+      ],
+      "title": "MethodStatus",
+      "type": "string"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "description": "A reference already selected by the caller.\n\n``reference_id`` is intentionally not a path or URI resolver. A citation,\nclause, edition, and source-unit note are optional data supplied by the\nboundary; this foundation does not decide whether a reference is adopted.",
+      "properties": {
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "clause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clause"
+        },
+        "edition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edition"
+        },
+        "original_units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Units"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable descriptive record for one method identity.\n\nConstruction does not enforce the validated-state reference rule; that\nrule belongs to the in-memory registry diagnostics so an inconsistent\nregistry can be inspected instead of failing a single model in\nisolation.",
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "method_id": {
+      "title": "Method Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "references": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/MethodStatus"
+    },
+    "validation_case_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Case Ids",
+      "type": "array"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "method_id",
+    "version",
+    "category",
+    "name",
+    "status"
+  ],
+  "title": "MethodMetadata",
+  "type": "object"
+}

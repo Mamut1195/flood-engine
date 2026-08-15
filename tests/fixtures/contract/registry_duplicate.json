@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.duplicated",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic duplicated identity",
+        "status": "candidate"
+      },
+      "contract": {
+        "method_id": "foundation.duplicated",
+        "version": "1",
+        "inputs": [{"input_id": "flow_length", "quantity": "length"}],
+        "outputs": [{"output_id": "travel_time", "quantity": "duration"}]
+      }
+    },
+    {
+      "metadata": {
+        "method_id": "foundation.duplicated",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic duplicated identity again",
+        "status": "candidate"
+      },
+      "contract": {
+        "method_id": "foundation.duplicated",
+        "version": "1",
+        "inputs": [{"input_id": "slope", "quantity": "dimensionless"}],
+        "outputs": [{"output_id": "velocity", "quantity": "speed"}]
+      }
+    }
+  ]
+}

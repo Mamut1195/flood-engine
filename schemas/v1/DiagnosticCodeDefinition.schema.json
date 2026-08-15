@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "DiagnosticFamily": {
+      "description": "Foundation boundary that owns a diagnostic code.",
+      "enum": [
+        "units",
+        "registry",
+        "schema",
+        "provenance",
+        "boundary"
+      ],
+      "title": "DiagnosticFamily",
+      "type": "string"
+    },
+    "FoundationDiagnosticCode": {
+      "description": "Closed set of stable, non-scientific foundation diagnostic codes.",
+      "enum": [
+        "FE-UNIT-001",
+        "FE-UNIT-002",
+        "FE-REGISTRY-001",
+        "FE-SCHEMA-001",
+        "FE-PROVENANCE-001",
+        "FE-BOUNDARY-001"
+      ],
+      "title": "FoundationDiagnosticCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable meaning and project-decision trace for one code.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/FoundationDiagnosticCode"
+    },
+    "decision_reference": {
+      "title": "Decision Reference",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/DiagnosticFamily"
+    }
+  },
+  "required": [
+    "code",
+    "family",
+    "description",
+    "decision_reference"
+  ],
+  "title": "DiagnosticCodeDefinition",
+  "type": "object"
+}

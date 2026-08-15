@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "description": "A reference already selected by the caller.\n\n``reference_id`` is intentionally not a path or URI resolver. A citation,\nclause, edition, and source-unit note are optional data supplied by the\nboundary; this foundation does not decide whether a reference is adopted.",
+  "properties": {
+    "citation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Citation"
+    },
+    "clause": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clause"
+    },
+    "edition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Edition"
+    },
+    "original_units": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Units"
+    },
+    "reference_id": {
+      "title": "Reference Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference_id"
+  ],
+  "title": "SourceReference",
+  "type": "object"
+}

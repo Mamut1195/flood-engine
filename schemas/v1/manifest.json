@@ -1,0 +1,28 @@
+{
+  "deferred_models": [
+    "InputValue",
+    "InputDefinition",
+    "ResolvedInputSnapshot",
+    "MethodInvocation",
+    "MethodResult"
+  ],
+  "deferred_reason": "Pint quantity serialization with Pydantic is deferred by the architecture design (\u00a77.2, \u00a712) and belongs to M1-T01/M1-T05; exporting these models now would publish an unsupported dimensional representation.",
+  "models": [
+    "Diagnostic",
+    "DiagnosticCodeDefinition",
+    "DiagnosticCollection",
+    "FatalGate",
+    "SourceReference",
+    "ProvenanceNode",
+    "ProvenanceEdge",
+    "ProvenanceGraph",
+    "EngineeringDecision",
+    "MethodInputSpec",
+    "MethodOutputSpec",
+    "MethodContract",
+    "MethodMetadata",
+    "MethodRegistryEntry",
+    "MethodRegistry"
+  ],
+  "schema_version": "1.0.0"
+}

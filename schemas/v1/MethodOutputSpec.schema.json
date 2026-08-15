@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "description": "One declared output of a method contract.",
+  "properties": {
+    "output_id": {
+      "title": "Output Id",
+      "type": "string"
+    },
+    "quantity": {
+      "title": "Quantity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "output_id",
+    "quantity"
+  ],
+  "title": "MethodOutputSpec",
+  "type": "object"
+}

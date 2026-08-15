@@ -1,1 +1,5 @@
-"""Structural namespace only; no runtime API is defined in I-02."""
+"""Replaceable external adapters for the flood-engine foundation.
+
+Adapters compose and present; they never own scientific contracts. The core
+imports nothing from this namespace, enforced by import-linter.
+"""

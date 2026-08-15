@@ -25,6 +25,12 @@ dependencies = [
     "pydantic>=2,<3",
 ]
 
+# The console entry point exposes the foundation adapter CLI.  PEP 621
+# `[project.scripts]` is the standard form supported by the hatchling build
+# backend; no additional external CLI API was adopted.
+[project.scripts]
+flood-engine = "flood_engine.adapters.cli.main:main"
+
 [dependency-groups]
 # Development tools are kept outside project runtime metadata.  They provide
 # the gates and workflows for the later implementation/validation tasks.

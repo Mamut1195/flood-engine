@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "description": "A structured, immutable, non-scientific domain diagnostic.\n\n``source`` is optional because this foundation has no adopted scientific\nsource. A future method may provide a source or clause explicitly; this\nmodel never invents one from a diagnostic code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/FoundationDiagnosticCode"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "remediation"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "DiagnosticCollection": {
+      "additionalProperties": false,
+      "description": "Ordered immutable diagnostics with a non-suppressing fatal gate.",
+      "properties": {
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "title": "DiagnosticCollection",
+      "type": "object"
+    },
+    "FoundationDiagnosticCode": {
+      "description": "Closed set of stable, non-scientific foundation diagnostic codes.",
+      "enum": [
+        "FE-UNIT-001",
+        "FE-UNIT-002",
+        "FE-REGISTRY-001",
+        "FE-SCHEMA-001",
+        "FE-PROVENANCE-001",
+        "FE-BOUNDARY-001"
+      ],
+      "title": "FoundationDiagnosticCode",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Closed origin vocabulary supplied explicitly at the domain boundary.",
+      "enum": [
+        "observed",
+        "imported",
+        "derived",
+        "inferred",
+        "assumed",
+        "calibrated",
+        "user_adopted"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "ProvenanceEdge": {
+      "additionalProperties": false,
+      "description": "A directed upstream-to-downstream provenance relationship.",
+      "properties": {
+        "downstream_id": {
+          "title": "Downstream Id",
+          "type": "string"
+        },
+        "upstream_id": {
+          "title": "Upstream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "upstream_id",
+        "downstream_id"
+      ],
+      "title": "ProvenanceEdge",
+      "type": "object"
+    },
+    "ProvenanceGraph": {
+      "additionalProperties": false,
+      "description": "An immutable graph with explicit validation diagnostics.\n\nInvalid graph semantics are represented by fatal diagnostics instead of a\nbest-effort repair. The graph never resolves a reference or filesystem\nlocation. ``topological_order`` is empty while the fatal gate is closed,\nso an invalid graph cannot accidentally be used as a valid value source.",
+      "properties": {
+        "edges": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "nodes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "title": "ProvenanceGraph",
+      "type": "object"
+    },
+    "ProvenanceNode": {
+      "additionalProperties": false,
+      "description": "One explicitly identified entity in a provenance graph.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ProvenanceNodeKind"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "reference_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reference Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "kind",
+        "origin"
+      ],
+      "title": "ProvenanceNode",
+      "type": "object"
+    },
+    "ProvenanceNodeKind": {
+      "description": "Kinds of entities that may appear in the in-memory provenance DAG.",
+      "enum": [
+        "source_reference",
+        "observation",
+        "derived_dataset",
+        "engineering_parameter",
+        "engineering_decision",
+        "input_definition",
+        "resolved_input_snapshot",
+        "method_invocation",
+        "calculation_result"
+      ],
+      "title": "ProvenanceNodeKind",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "Closed diagnostic severity vocabulary from the foundation design.",
+      "enum": [
+        "fatal",
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "description": "A reference already selected by the caller.\n\n``reference_id`` is intentionally not a path or URI resolver. A citation,\nclause, edition, and source-unit note are optional data supplied by the\nboundary; this foundation does not decide whether a reference is adopted.",
+      "properties": {
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "clause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clause"
+        },
+        "edition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edition"
+        },
+        "original_units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Units"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An explicit human selection with no implicit parameter adoption.\n\nThe selected value is descriptive decision data, not an\n``EngineeringParameter`` and not a scientific default. A caller must\nsupply the origin and the complete provenance graph explicitly.",
+  "properties": {
+    "alternatives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "author": {
+      "title": "Author",
+      "type": "string"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "diagnostics": {
+      "$ref": "#/$defs/DiagnosticCollection",
+      "default": {
+        "diagnostics": []
+      }
+    },
+    "origin": {
+      "$ref": "#/$defs/Origin"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ProvenanceGraph"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "selected": {
+      "title": "Selected",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "warnings_acknowledged": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings Acknowledged",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decision_id",
+    "question",
+    "alternatives",
+    "selected",
+    "reason",
+    "author",
+    "timestamp",
+    "origin",
+    "provenance"
+  ],
+  "title": "EngineeringDecision",
+  "type": "object"
+}
