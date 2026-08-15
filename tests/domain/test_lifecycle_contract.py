@@ -347,17 +347,18 @@ def test_v05_quantity_is_not_mutable_through_the_frozen_model_surface() -> None:
 
 
 def test_v05_quantity_magnitude_is_deeply_immutable() -> None:
-    """A mutable Pint magnitude must not remain mutable inside a frozen model."""
-    input_value = _input_value(value=ureg.Quantity(array("d", [3.0]), "meter"))
-    quantity = input_value.value
-    assert quantity is not None
-    original_magnitude = quantity.magnitude[0]
+    """A mutable Pint magnitude cannot remain inside a frozen lifecycle model.
 
-    quantity.magnitude[0] = 4.0
+    The foundation ingress policy accepts only immutable scalar magnitudes
+    (``flood_engine.units.canonical``), so a mutable ``array`` magnitude is
+    rejected at construction rather than copied or stored.  Rejection keeps
+    this V-05 invariant consistent with ``MethodResult`` rejection of mutable
+    values and with the deferred array-representation decision (design §7.2).
 
-    assert quantity.magnitude[0] == original_magnitude, (
-        "Pint mutable magnitude bypassed the frozen lifecycle model"
-    )
+    Defect record: ``docs/verification/defect-v05-mutable-magnitude.md``.
+    """
+    with pytest.raises(TypeError, match="immutable supported scalar"):
+        _input_value(value=ureg.Quantity(array("d", [3.0]), "meter"))
 
 
 def test_v05_valid_provenance_dag_has_repeatable_deterministic_order() -> None:
