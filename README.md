@@ -1,11 +1,11 @@
 # flood-engine
 
 `flood-engine` is the independent Python package for the future flood
-calculation engine.  This checkout currently contains the reproducible
-packaging foundation from **I-01** and the structural distribution checks from
-**V-01**.  It intentionally contains no hydrologic or hydraulic formula,
-method, coefficient, design-code provision, scientific expected value, or
-worked example.
+calculation engine.  This checkout implements the complete M0-T01 foundation
+(tasks I-01 through I-08 with validation tasks V-01 through V-07).  It
+intentionally contains no hydrologic or hydraulic formula, method,
+coefficient, design-code provision, scientific expected value, or worked
+example.
 
 ## Current contract
 
@@ -14,39 +14,30 @@ The authoritative project facts are in:
 - [`.mampro/00-project.md`](.mampro/00-project.md)
 - [`.mampro/01-architecture-design.md`](.mampro/01-architecture-design.md)
 - [`docs/architecture/dependency-boundaries.md`](docs/architecture/dependency-boundaries.md)
+- [`docs/development/quality-gates.md`](docs/development/quality-gates.md)
+- [`CHANGELOG.md`](CHANGELOG.md)
 
 The current contract declares:
 
 - Python **3.12** only (`>=3.12,<3.13`), managed with `uv` and `uv.lock`.
 - Pint and Pydantic **v2** are the only direct runtime dependencies.
-- SI is the declared future canonical internal system; accepted input and
-  output boundary units remain unknown and are not invented here.
+- SI is the declared canonical internal system; accepted input and output
+  boundary units remain unknown and are not invented here.
 - Design code, edition, scientific sources, methods, ranges, reference
   results, and tolerances remain unknown or blocked.
 
-## Scope of I-01
+## Foundation scope delivered by M0-T01
 
-I-01 establishes:
-
-- a `src`-layout package buildable as a wheel and source distribution;
-- a locked uv environment with development dependencies separated from
-  runtime metadata;
-- one `pyproject.toml` for Hatchling, Ruff, mypy, pytest, coverage, and the
-  initial import-linter root;
-- pre-commit hooks and a CI workflow for the I-01 gates that are executable at
-  this foundation stage; the V-01 contract tests are documented below and
-  their pytest CI gate is explicitly deferred to I-08.
-
-The package marker in `src/flood_engine/__init__.py` is packaging-only.  The
-scientific namespaces and their concrete import contracts belong to I-02.
-
-## Explicit non-scope
-
-This foundation does **not** provide FastAPI, HTTP/network clients, GIS,
-raster/CRS tooling, databases, filesystem adapters, UI integration, MAMUT
-project storage, executable solver wrappers, or external solver execution.
-It does not claim scientific accuracy, method support, or reproducibility by
-hash.
+| Task pair | Delivered |
+|---|---|
+| I-01 / V-01 | Packaging, quality gates, distribution contract tests |
+| I-02 / V-02 | Namespace skeleton, import-linter contracts, topology tests |
+| I-03 / V-03 | Single Pint application registry and canonical SI ingress boundary |
+| I-04 / V-04 | Structured diagnostics with a closed foundation code catalog |
+| I-05 / V-05 | Provenance DAG, origins, missingness, lifecycle models (DEF-001 resolved) |
+| I-06 / V-06 | Method contracts/metadata/registry and deterministic schema export |
+| I-07 / V-07 | Adapter shells (CLI, registry loader, benchmark shell) and `schemas/v1` artifacts with drift gate |
+| I-08 | CI wiring and boundary/gate documentation |
 
 ## Reproducible commands
 
@@ -60,26 +51,27 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy --strict src/flood_engine
 uv run lint-imports
+uv run pytest
+uv run python -m flood_engine.adapters.cli.main schemas --output schemas/v1
+git diff --exit-code -- schemas/v1
 uv build
 ```
 
-V-01 adds the following structural contract tests; they contain no scientific
-expected values:
-
-- `tests/contract/test_distribution_contract.py` — wheel/sdist metadata and
-  runtime dependency boundary;
-- `tests/contract/test_dependency_contract.py` — isolated wheel installation
-  and import smoke check.
-
-Run them locally after `uv build` with:
+The console entry point is equivalent to the module invocation:
 
 ```text
-uv run pytest tests/contract/test_distribution_contract.py tests/contract/test_dependency_contract.py
+uv run flood-engine schemas --output schemas/v1
 ```
 
-The pytest gate remains explicitly deferred in CI to I-08, as required by the
-foundation task plan.  This does not claim scientific validation or method
-support.
+## Explicit non-scope
+
+This foundation does **not** provide FastAPI, HTTP/network clients, GIS,
+raster/CRS tooling, databases, MAMUT project storage, executable solver
+wrappers, or external solver execution.  The registry loader supports
+canonical JSON only; YAML registry documents produce an explicit
+unsupported-format diagnostic.  The benchmark shell validates manifest
+structure only and executes no case.  Nothing here claims scientific
+accuracy, method support, or reproducibility by hash.
 
 ## Runtime and development dependencies
 
@@ -87,28 +79,30 @@ Runtime metadata contains only:
 
 | Dependency | Role | Status |
 |---|---|---|
-| Pint | Future dimensional quantity representation | Adopted foundation library |
-| Pydantic `>=2,<3` | Future immutable scientific schemas | Adopted foundation library |
+| Pint | Dimensional quantity representation at the boundary | Adopted foundation library |
+| Pydantic `>=2,<3` | Immutable scientific schemas and validation | Adopted foundation library |
 
 The `dev` dependency group contains Ruff, mypy, pytest, pytest-cov,
-coverage, import-linter, and pre-commit.  These tools do not become runtime
-dependencies of the scientific package.
+coverage, import-linter, and pre-commit.  Development tools never become
+runtime dependencies of the scientific package.
 
 ## External API/configuration evidence
 
-Before writing the configuration, the following Context7 sources were
-consulted.  Only the documented forms below were adopted:
+Before writing configuration or fixing an external signature, the sources
+below were consulted.  Only documented forms were adopted.
 
 | Library ID | Consulted question | Decision applied |
 |---|---|---|
-| `/astral-sh/uv` | Project metadata, dependency groups, lockfile, and locked sync | Use `[dependency-groups].dev`, commit `uv.lock`, and verify with `uv lock --check` / `uv sync --locked`. |
-| `/pypa/hatch` | Hatchling backend and `src` package discovery | Use `hatchling==1.27.0`, `hatchling.build`, and `packages = ["src/flood_engine"]`. |
-| `/astral-sh/ruff` | `pyproject.toml` lint/format configuration and check commands | Use `[tool.ruff]`, `[tool.ruff.lint]`, and `ruff format --check`. |
-| `/python/mypy` | `pyproject.toml` configuration and strict mode | Use `[tool.mypy]`, Python 3.12, and strict checking of `src/flood_engine`. |
-| `/pytest-dev/pytest` | `pyproject.toml` test paths and strict configuration | Configure `testpaths`, strict markers, and strict config for the later validation tasks. |
-| `/coveragepy/coveragepy` | TOML coverage run/report configuration | Configure branch coverage and source/report behavior without adopting a scientific threshold. |
-| `/seddonym/import-linter` | TOML root-package configuration and contract syntax | Set `root_package = "flood_engine"`; namespace contracts are deferred to I-02. |
+| `/astral-sh/uv` | Project metadata, dependency groups, lockfile, locked sync | `[dependency-groups].dev`, committed `uv.lock`, `uv lock --check` / `uv sync --locked`. |
+| `/pypa/hatch` | Hatchling backend and `src` package discovery | `hatchling==1.27.0` with `packages = ["src/flood_engine"]`. |
+| `/astral-sh/ruff` | Lint/format configuration and commands | `[tool.ruff]` policy and `ruff format --check`. |
+| `/python/mypy` | Strict configuration | Python 3.12 strict checking of `src/flood_engine`. |
+| `/pytest-dev/pytest` | Test paths and strict configuration | `testpaths`, strict markers/config. |
+| `/coveragepy/coveragepy` | Coverage configuration | Branch coverage without an adopted scientific threshold. |
+| `/seddonym/import-linter` | TOML contracts | Root package plus `layers` and `forbidden` contracts. |
+| `/pydantic/pydantic` | Frozen models, `model_json_schema()` | Design §14 consultation; re-verified by runtime probe on locked Pydantic 2.13.4 during I-06 (Context7 quota exhausted; probe recorded in `docs/verification/M0-T01.md`). |
 
-The CI action references use the pinned action revisions shown in the uv
-GitHub integration documentation.  No API for FastAPI, GIS, a solver, or a
-network client was consulted or fixed.
+I-07 adopted no additional external API: the CLI uses stdlib `argparse`,
+the loaders use stdlib `json`, and the console script uses the PEP 621
+`[project.scripts]` form supported by the hatchling backend.
+

@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   foundation:
-    name: I-01 foundation gates
+    name: M0-T01 foundation gates
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -41,9 +41,15 @@ jobs:
       - name: Import boundary check
         run: uv run lint-imports
 
+      - name: Pytest foundation suite
+        run: uv run pytest
+
+      - name: Regenerate canonical schemas
+        run: uv run python -m flood_engine.adapters.cli.main schemas --output schemas/v1
+
+      - name: Schema drift check
+        run: git diff --exit-code -- schemas/v1
+
       - name: Build wheel and source distribution
         run: uv build
 
-      # V-01 supplies structural contract tests, but the pytest/coverage,
-      # schema-drift, and full import-topology CI gates remain deferred to the
-      # later foundation tasks, including I-08 for pytest in CI.
