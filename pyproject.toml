@@ -1,0 +1,160 @@
+[build-system]
+# Hatchling is the build backend selected for the src-layout package.  It
+# builds the wheel and sdist without adding a runtime dependency on a build
+# tool.  The exact version makes the PEP 517 backend selection reproducible;
+# Context7: /pypa/hatch, build-system configuration.
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flood-engine"
+version = "0.1.0"
+description = "Pure in-memory foundation for the flood-engine scientific package."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+# Runtime is intentionally limited to the adopted foundation libraries.  No
+# scientific method or numerical backend is authorized by I-01.
+dependencies = [
+    "pint>=0.24,<1",
+    "pydantic>=2,<3",
+]
+
+[dependency-groups]
+# Development tools are kept outside project runtime metadata.  They provide
+# the gates and workflows for the later implementation/validation tasks.
+dev = [
+    "coverage[toml]>=7.6,<8",
+    "import-linter>=2.5,<3",
+    "mypy>=1.15,<2",
+    "pre-commit>=4,<5",
+    "pytest>=8.3,<9",
+    "pytest-cov>=6,<8",
+    "ruff>=0.11,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+# The package marker is the only production source created by I-01.  Domain
+# namespaces and future schema artifacts are introduced by later tasks.
+packages = ["src/flood_engine"]
+
+[tool.hatch.build.targets.sdist]
+# import-linter writes local cache data that is not a source-distribution input.
+# Hatchling's documented Git-style exclude removes the directory and its
+# auxiliary files from the sdist without changing wheel package selection.
+exclude = ["/.import_linter_cache"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "C4",
+    "SIM",
+    "RUF",
+    "NPY",
+    "D",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Test modules will describe scenarios through names and assertions; public
+# production modules retain the documentation gate.
+"tests/**/*.py" = ["D"]
+
+[tool.ruff.format]
+quote-style = "double"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/flood_engine"]
+warn_unused_configs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+addopts = ["-ra", "--strict-config", "--strict-markers"]
+testpaths = ["tests"]
+markers = [
+    "validation: worked-example checks against a published source",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["flood_engine"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+    "raise NotImplementedError",
+]
+
+# I-02 materializes the namespace tree and enforces the approved dependency
+# direction without adding runtime imports or scientific behavior.
+[tool.importlinter]
+root_package = "flood_engine"
+
+[[tool.importlinter.contracts]]
+name = "Adapters depend inward through domain layers"
+type = "layers"
+layers = [
+    "flood_engine.adapters.cli | flood_engine.adapters.registry | flood_engine.adapters.benchmarks",
+    "flood_engine.schemas",
+    "flood_engine.hydrology | flood_engine.hydraulics | flood_engine.calibration | flood_engine.uncertainty",
+    "flood_engine.methods",
+    "flood_engine.domain",
+    "flood_engine.provenance",
+    "flood_engine.diagnostics",
+    "flood_engine.units",
+]
+
+[[tool.importlinter.contracts]]
+name = "Scientific namespaces cannot import adapters"
+type = "forbidden"
+source_modules = [
+    "flood_engine.units",
+    "flood_engine.diagnostics",
+    "flood_engine.provenance",
+    "flood_engine.domain",
+    "flood_engine.methods",
+    "flood_engine.hydrology",
+    "flood_engine.hydraulics",
+    "flood_engine.calibration",
+    "flood_engine.uncertainty",
+    "flood_engine.schemas",
+]
+forbidden_modules = ["flood_engine.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Hydrology cannot import hydraulics"
+type = "forbidden"
+source_modules = ["flood_engine.hydrology"]
+forbidden_modules = ["flood_engine.hydraulics"]
+
+[[tool.importlinter.contracts]]
+name = "Hydraulics cannot import hydrology"
+type = "forbidden"
+source_modules = ["flood_engine.hydraulics"]
+forbidden_modules = ["flood_engine.hydrology"]

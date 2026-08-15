@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: I-01 foundation gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42a5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv and select Python 3.12
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Synchronize locked environment
+        run: uv sync --locked
+
+      - name: Verify Python version
+        run: uv run python -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: mypy strict domain check
+        run: uv run mypy --strict src/flood_engine
+
+      - name: Import boundary check
+        run: uv run lint-imports
+
+      - name: Build wheel and source distribution
+        run: uv build
+
+      # V-01 supplies structural contract tests, but the pytest/coverage,
+      # schema-drift, and full import-topology CI gates remain deferred to the
+      # later foundation tasks, including I-08 for pytest in CI.
