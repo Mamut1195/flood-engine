@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "description": "A structural numeric bound pair for one declared input.\n\nA hard range is a structural limit; a recommended range documents the\nintended domain (HYDROLOGY_METHODS \u00a724). Methods that later evaluate\nranges emit diagnostics; this foundation only rejects malformed bounds.",
+  "properties": {
+    "lower": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lower"
+    },
+    "upper": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Upper"
+    }
+  },
+  "title": "MethodRange",
+  "type": "object"
+}

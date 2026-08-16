@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.unsourced",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic sourced-without-reference fixture",
+        "status": "sourced"
+      },
+      "contract": {
+        "method_id": "foundation.unsourced",
+        "version": "1",
+        "inputs": [{"input_id": "flow_length", "quantity": "length"}],
+        "outputs": [{"output_id": "travel_time", "quantity": "duration"}]
+      }
+    }
+  ]
+}

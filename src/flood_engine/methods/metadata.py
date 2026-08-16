@@ -53,8 +53,10 @@ class MethodMetadata(BaseModel):
     name: str
     status: MethodStatus
     references: tuple[SourceReference, ...] = ()
+    applicability: tuple[str, ...] = ()
     limitations: tuple[str, ...] = ()
     validation_case_ids: tuple[str, ...] = ()
+    function: str | None = None
 
     @field_validator("method_id", "version", "category", "name")
     @classmethod
@@ -64,12 +66,20 @@ class MethodMetadata(BaseModel):
             raise ValueError("method metadata text must not be empty")
         return value
 
-    @field_validator("limitations", "validation_case_ids")
+    @field_validator("applicability", "limitations", "validation_case_ids")
     @classmethod
     def _reject_empty_items(cls, value: tuple[str, ...]) -> tuple[str, ...]:
         """Keep metadata text collections free of empty entries."""
         if any(not item for item in value):
             raise ValueError("method metadata text items must be non-empty")
+        return value
+
+    @field_validator("function")
+    @classmethod
+    def _reject_empty_function(cls, value: str | None) -> str | None:
+        """An implementation pointer is either omitted or complete."""
+        if value == "":
+            raise ValueError("function pointer must be omitted or non-empty")
         return value
 
     @field_validator("references")

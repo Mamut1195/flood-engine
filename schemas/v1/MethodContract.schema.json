@@ -2,8 +2,19 @@
   "$defs": {
     "MethodInputSpec": {
       "additionalProperties": false,
-      "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``.",
+      "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``. Optional ranges are structural metadata.",
       "properties": {
+        "hard_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "input_id": {
           "title": "Input Id",
           "type": "string"
@@ -11,6 +22,17 @@
         "quantity": {
           "title": "Quantity",
           "type": "string"
+        },
+        "recommended_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -38,6 +60,38 @@
         "quantity"
       ],
       "title": "MethodOutputSpec",
+      "type": "object"
+    },
+    "MethodRange": {
+      "additionalProperties": false,
+      "description": "A structural numeric bound pair for one declared input.\n\nA hard range is a structural limit; a recommended range documents the\nintended domain (HYDROLOGY_METHODS \u00a724). Methods that later evaluate\nranges emit diagnostics; this foundation only rejects malformed bounds.",
+      "properties": {
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        }
+      },
+      "title": "MethodRange",
       "type": "object"
     }
   },

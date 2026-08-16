@@ -80,9 +80,29 @@
   "additionalProperties": false,
   "description": "Immutable descriptive record for one method identity.\n\nConstruction does not enforce the validated-state reference rule; that\nrule belongs to the in-memory registry diagnostics so an inconsistent\nregistry can be inspected instead of failing a single model in\nisolation.",
   "properties": {
+    "applicability": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Applicability",
+      "type": "array"
+    },
     "category": {
       "title": "Category",
       "type": "string"
+    },
+    "function": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Function"
     },
     "limitations": {
       "default": [],

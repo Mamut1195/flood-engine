@@ -8,7 +8,9 @@ remain blocked until a sourced method supplies them with references.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, field_validator
+import math
+
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 
 class _ImmutableContractModel(BaseModel):
@@ -21,17 +23,52 @@ class _ImmutableContractModel(BaseModel):
     )
 
 
+class MethodRange(_ImmutableContractModel):
+    """A structural numeric bound pair for one declared input.
+
+    A hard range is a structural limit; a recommended range documents the
+    intended domain (HYDROLOGY_METHODS §24). Methods that later evaluate
+    ranges emit diagnostics; this foundation only rejects malformed bounds.
+    """
+
+    lower: float | None = None
+    upper: float | None = None
+
+    @field_validator("lower", "upper")
+    @classmethod
+    def _require_finite_bound(cls, value: float | None) -> float | None:
+        """Reject non-finite range bounds."""
+        if value is not None and not math.isfinite(value):
+            raise ValueError("range bounds must be finite")
+        return value
+
+    @model_validator(mode="after")
+    def _require_consistent_bounds(self) -> MethodRange:
+        """Reject ranges without bounds or with an inverted order."""
+        if self.lower is None and self.upper is None:
+            raise ValueError("a method range requires at least one bound")
+        if (
+            self.lower is not None
+            and self.upper is not None
+            and self.lower > self.upper
+        ):
+            raise ValueError("range lower bound must not exceed the upper bound")
+        return self
+
+
 class MethodInputSpec(_ImmutableContractModel):
     """One declared input of a method contract.
 
     ``quantity`` names the quantity kind as a caller-supplied label, for
     example ``length``. It is not parsed as a Pint unit and does not
     authorize any conversion; dimensional ingress remains owned by
-    ``flood_engine.units``.
+    ``flood_engine.units``. Optional ranges are structural metadata.
     """
 
     input_id: str
     quantity: str
+    hard_range: MethodRange | None = None
+    recommended_range: MethodRange | None = None
 
     @field_validator("input_id", "quantity")
     @classmethod
@@ -107,4 +144,4 @@ class MethodContract(_ImmutableContractModel):
         return value
 
 
-__all__ = ["MethodContract", "MethodInputSpec", "MethodOutputSpec"]
+__all__ = ["MethodContract", "MethodInputSpec", "MethodOutputSpec", "MethodRange"]

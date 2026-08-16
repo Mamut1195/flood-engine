@@ -44,6 +44,18 @@ method-registry states (`candidate` through `validated`) once sourced.
   vocabularies, `additionalProperties: false`). No new API introduced
   (`.mampro/05-m1-t03-diagnostics-closure.md`).
 
+### Added (M1-T04)
+
+- Complete registry entry contract: `MethodRange` with malformed-bound
+  rejection, per-input `hard_range`/`recommended_range`, metadata
+  `applicability` and `function` pointer (FLOOD_ENGINE §6).
+- Registry state rule: any non-candidate state requires an explicit
+  reference; canonical JSON remains the loader format (YAML diagnosed as
+  unsupported) (`.mampro/06-m1-t04-registry-spec.md`).
+- Distributed structural sample `method_registry/v1/foundation-samples.json`
+  and golden fixtures for full/empty/missing-reference/invalid-range loads.
+- `FOUNDATION_SCHEMA_VERSION` bumped to 1.1.0 (compatible additions).
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

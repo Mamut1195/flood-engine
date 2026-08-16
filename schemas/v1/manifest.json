@@ -22,10 +22,11 @@
     "EngineeringParameter",
     "MethodInputSpec",
     "MethodOutputSpec",
+    "MethodRange",
     "MethodContract",
     "MethodMetadata",
     "MethodRegistryEntry",
     "MethodRegistry"
   ],
-  "schema_version": "1.0.0"
+  "schema_version": "1.1.0"
 }

@@ -38,8 +38,19 @@
     },
     "MethodInputSpec": {
       "additionalProperties": false,
-      "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``.",
+      "description": "One declared input of a method contract.\n\n``quantity`` names the quantity kind as a caller-supplied label, for\nexample ``length``. It is not parsed as a Pint unit and does not\nauthorize any conversion; dimensional ingress remains owned by\n``flood_engine.units``. Optional ranges are structural metadata.",
       "properties": {
+        "hard_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "input_id": {
           "title": "Input Id",
           "type": "string"
@@ -47,6 +58,17 @@
         "quantity": {
           "title": "Quantity",
           "type": "string"
+        },
+        "recommended_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -60,9 +82,29 @@
       "additionalProperties": false,
       "description": "Immutable descriptive record for one method identity.\n\nConstruction does not enforce the validated-state reference rule; that\nrule belongs to the in-memory registry diagnostics so an inconsistent\nregistry can be inspected instead of failing a single model in\nisolation.",
       "properties": {
+        "applicability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicability",
+          "type": "array"
+        },
         "category": {
           "title": "Category",
           "type": "string"
+        },
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function"
         },
         "limitations": {
           "default": [],
@@ -132,6 +174,38 @@
         "quantity"
       ],
       "title": "MethodOutputSpec",
+      "type": "object"
+    },
+    "MethodRange": {
+      "additionalProperties": false,
+      "description": "A structural numeric bound pair for one declared input.\n\nA hard range is a structural limit; a recommended range documents the\nintended domain (HYDROLOGY_METHODS \u00a724). Methods that later evaluate\nranges emit diagnostics; this foundation only rejects malformed bounds.",
+      "properties": {
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        }
+      },
+      "title": "MethodRange",
       "type": "object"
     },
     "MethodRegistryEntry": {

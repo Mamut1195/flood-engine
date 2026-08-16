@@ -41,6 +41,7 @@ The current contract declares:
 | M1-T01 | Canonical quantity serialization, curated display vocabulary, and SI egress boundary (`.mampro/03-m1-t01-units-spec.md`, `docs/units.md`) |
 | M1-T02 | Canonical hashing, `EngineeringParameter` traceability, and provenance serialization (`.mampro/04-m1-t02-provenance-spec.md`) |
 | M1-T03 | Diagnostics schema closure suite; no new API (`.mampro/05-m1-t03-diagnostics-closure.md`) |
+| M1-T04 | Complete registry contract (ranges, applicability, function), state rules, and golden loads (`.mampro/06-m1-t04-registry-spec.md`) |
 
 ## Reproducible commands
 

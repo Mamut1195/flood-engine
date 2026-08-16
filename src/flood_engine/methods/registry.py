@@ -174,6 +174,21 @@ class MethodRegistry(BaseModel):
                             entity_id=identity,
                         )
                     )
+            elif metadata.status is not MethodStatus.CANDIDATE:
+                if not metadata.references:
+                    diagnostics.append(
+                        _registry_fatal(
+                            message=(
+                                "method state requires an explicit reference: "
+                                f"{identity} ({metadata.status.value})"
+                            ),
+                            remediation=(
+                                "supply the source reference that justifies "
+                                "the method state"
+                            ),
+                            entity_id=identity,
+                        )
+                    )
 
         return tuple(diagnostics)
 

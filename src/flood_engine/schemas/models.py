@@ -22,6 +22,7 @@ from flood_engine.methods import (
     MethodInputSpec,
     MethodMetadata,
     MethodOutputSpec,
+    MethodRange,
     MethodRegistry,
     MethodRegistryEntry,
 )
@@ -34,7 +35,9 @@ from flood_engine.provenance import (
 from flood_engine.units import CanonicalQuantity, QuantityDisplay
 
 #: Foundation schema version for the M0 root contracts.
-FOUNDATION_SCHEMA_VERSION = "1.0.0"
+#: Bumped to 1.1.0 by M1-T04: backward-compatible field additions
+#: (MethodRange, input ranges, applicability, function pointer).
+FOUNDATION_SCHEMA_VERSION = "1.1.0"
 
 #: Root models exported deterministically by ``flood_engine.schemas.export``.
 FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
@@ -52,6 +55,7 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     EngineeringParameter,
     MethodInputSpec,
     MethodOutputSpec,
+    MethodRange,
     MethodContract,
     MethodMetadata,
     MethodRegistryEntry,

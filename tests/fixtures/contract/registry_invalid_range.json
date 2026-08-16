@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.inverted_range",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic inverted-range fixture",
+        "status": "candidate"
+      },
+      "contract": {
+        "method_id": "foundation.inverted_range",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "slope",
+            "quantity": "dimensionless",
+            "hard_range": {"lower": 1.0, "upper": 0.0}
+          }
+        ],
+        "outputs": [{"output_id": "travel_time", "quantity": "duration"}]
+      }
+    },
+    {
+      "metadata": {
+        "method_id": "foundation.nonfinite_range",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic non-finite-range fixture",
+        "status": "candidate"
+      },
+      "contract": {
+        "method_id": "foundation.nonfinite_range",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "slope",
+            "quantity": "dimensionless",
+            "hard_range": {"lower": 0.0, "upper": Infinity}
+          }
+        ],
+        "outputs": [{"output_id": "travel_time", "quantity": "duration"}]
+      }
+    }
+  ]
+}

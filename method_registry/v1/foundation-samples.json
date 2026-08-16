@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.sample_structural",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic structural sample method",
+        "status": "candidate",
+        "applicability": [
+          "Structural sample only; carries no hydrologic or hydraulic content."
+        ],
+        "limitations": [
+          "Not a scientific method; exists to exercise the registry loader."
+        ]
+      },
+      "contract": {
+        "method_id": "foundation.sample_structural",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "flow_length",
+            "quantity": "length",
+            "hard_range": {"lower": 0.0}
+          }
+        ],
+        "outputs": [
+          {"output_id": "travel_time", "quantity": "duration"}
+        ]
+      }
+    }
+  ]
+}

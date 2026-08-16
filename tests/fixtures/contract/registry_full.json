@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "foundation.full_example",
+        "version": "1",
+        "category": "foundation",
+        "name": "Synthetic full-field foundation example",
+        "status": "sourced",
+        "references": [
+          {
+            "reference_id": "fixture-reference-full",
+            "citation": "Synthetic in-memory reference for the full example."
+          }
+        ],
+        "applicability": [
+          "Synthetic applicability statement; no scientific content."
+        ],
+        "limitations": [
+          "Synthetic limitation statement; no scientific content."
+        ],
+        "validation_case_ids": ["fixture-case-full-001"],
+        "function": "flood_engine.foundation.synthetic_placeholder"
+      },
+      "contract": {
+        "method_id": "foundation.full_example",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "flow_length",
+            "quantity": "length",
+            "hard_range": {"lower": 0.0},
+            "recommended_range": {"lower": 10.0, "upper": 10000.0}
+          },
+          {
+            "input_id": "slope",
+            "quantity": "dimensionless",
+            "hard_range": {"lower": 0.0, "upper": 1.0}
+          }
+        ],
+        "outputs": [
+          {"output_id": "travel_time", "quantity": "duration"}
+        ]
+      }
+    }
+  ]
+}
