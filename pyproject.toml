@@ -126,7 +126,8 @@ root_package = "flood_engine"
 name = "Adapters depend inward through domain layers"
 type = "layers"
 layers = [
-    "flood_engine.adapters.cli | flood_engine.adapters.registry | flood_engine.adapters.benchmarks",
+    "flood_engine.adapters.cli",
+    "flood_engine.adapters.registry | flood_engine.adapters.benchmarks",
     "flood_engine.schemas",
     "flood_engine.hydrology | flood_engine.hydraulics | flood_engine.calibration | flood_engine.uncertainty",
     "flood_engine.methods",

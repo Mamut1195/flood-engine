@@ -2,23 +2,27 @@
   "manifests": [
     {
       "manifest_id": "foundation_structural_duplicate",
+      "case_id": "foundation.identity.v1",
       "quantity": "duration",
       "reference_type": "analytical",
       "source": "fixture-reference-synthetic",
       "tolerance": {
         "relative": 1e-09,
         "reason": "Synthetic structural fixture; first occurrence."
-      }
+      },
+      "expected": {"value": 5400.0}
     },
     {
       "manifest_id": "foundation_structural_duplicate",
+      "case_id": "foundation.identity.v1",
       "quantity": "length",
       "reference_type": "regression",
       "source": "fixture-reference-synthetic",
       "tolerance": {
         "absolute": 1e-12,
         "reason": "Synthetic structural fixture; duplicated identity."
-      }
+      },
+      "expected": {"value": 2.5}
     }
   ]
 }

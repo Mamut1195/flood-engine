@@ -68,6 +68,20 @@ method-registry states (`candidate` through `validated`) once sourced.
 - M1-T05 contract suite: round-trips, missingness, time ordering, uniform
   timestep, negativity handling, and immutability.
 
+### Added (M1-T06)
+
+- Complete benchmark harness: `case_id`/`inputs`/`expected` manifest
+  contract, deterministic runner (per-case absolute/relative tolerance,
+  kind check, exact equality fallback), and pass/fail/error outcomes.
+- Foundation cases `foundation.identity.v1` and `foundation.offset.v1`
+  (structural, non-scientific) and the CLI command
+  `flood-engine benchmark run <document>` with JSON reporting and exit
+  codes 0/1/2.
+- Distributed synthetic fixtures under `benchmarks/manifests/`
+  (`.mampro/08-m1-t06-benchmark-spec.md`).
+- Import-linter layers amended: `adapters.cli` composes the
+  `adapters.benchmarks` adapter (downward dependency; all contracts KEPT).
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

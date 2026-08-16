@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from flood_engine.adapters.benchmarks.loader import (
+    BenchmarkExpected,
     BenchmarkManifest,
     BenchmarkTolerance,
     load_manifest_file,
@@ -77,12 +78,14 @@ def test_v07_tolerance_without_bound_is_diagnosed_by_runner() -> None:
     """A manifest with only a reason but no numeric bound is blocked."""
     manifest = BenchmarkManifest(
         manifest_id="foundation_structural_unbounded",
+        case_id="foundation.identity.v1",
         quantity="duration",
         reference_type="analytical",
         source="fixture-reference-synthetic",
         tolerance=BenchmarkTolerance(
             reason="Synthetic fixture checking the unbounded tolerance rule."
         ),
+        expected=BenchmarkExpected(value=5400.0),
     )
 
     catalog = validate_manifests((manifest,))

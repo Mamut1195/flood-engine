@@ -2,12 +2,20 @@
   "manifests": [
     {
       "manifest_id": "foundation_structural_001",
+      "case_id": "foundation.identity.v1",
       "quantity": "duration",
       "reference_type": "analytical",
       "source": "fixture-reference-synthetic",
       "tolerance": {
         "relative": 1e-09,
         "reason": "Synthetic structural fixture; comparison is exact by construction."
+      },
+      "inputs": [
+        {"key": "value", "value": 5400.0}
+      ],
+      "expected": {
+        "value": 5400.0,
+        "notes": "Synthetic structural expected value."
       }
     }
   ]

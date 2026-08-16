@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Sequence
 
+from .benchmarks import run_benchmark_document
 from .schemas import write_foundation_schemas
 
 
@@ -31,6 +32,23 @@ def _build_parser() -> argparse.ArgumentParser:
         required=True,
         help="directory that receives the deterministic schema artifacts",
     )
+
+    benchmark_parser = subcommands.add_parser(
+        "benchmark",
+        help="benchmark harness commands",
+    )
+    benchmark_subcommands = benchmark_parser.add_subparsers(
+        dest="benchmark_command",
+        required=True,
+    )
+    run_parser = benchmark_subcommands.add_parser(
+        "run",
+        help="execute one benchmark manifest document",
+    )
+    run_parser.add_argument(
+        "document",
+        help="path to the benchmark manifest document",
+    )
     return parser
 
 
@@ -44,6 +62,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         for written_path in written:
             print(written_path.as_posix())
         return 0
+
+    if arguments.command == "benchmark" and arguments.benchmark_command == "run":
+        return run_benchmark_document(arguments.document)
 
     parser.error(f"unknown command: {arguments.command}")
 

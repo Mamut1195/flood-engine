@@ -1,0 +1,22 @@
+{
+  "manifests": [
+    {
+      "manifest_id": "foundation_offset_001",
+      "case_id": "foundation.offset.v1",
+      "quantity": "duration",
+      "reference_type": "analytical",
+      "source": "flood-engine M1-T06 structural fixture",
+      "tolerance": {
+        "absolute": 1e-09,
+        "reason": "Offset case designed to fail: structural offset is 0.5."
+      },
+      "inputs": [
+        {"key": "value", "value": 5400.0}
+      ],
+      "expected": {
+        "value": 5400.0,
+        "notes": "Synthetic structural expected value; no scientific content."
+      }
+    }
+  ]
+}

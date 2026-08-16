@@ -22,6 +22,7 @@ from flood_engine.diagnostics import (
     FoundationDiagnosticCode,
     Severity,
 )
+from flood_engine.domain import ScenarioValueData
 
 
 class BenchmarkReferenceType(StrEnum):
@@ -67,12 +68,70 @@ class BenchmarkTolerance(BaseModel):
         return self.absolute is not None or self.relative is not None
 
 
-class BenchmarkManifest(BaseModel):
-    """Structural declaration of one future benchmark case.
+class BenchmarkInput(BaseModel):
+    """One named structural input declared by a benchmark case."""
 
-    The manifest does not execute anything and carries no scientific inputs
-    or expected values in the foundation; it fixes the contract that every
-    later case must name its source, reference category, and tolerance.
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    key: str
+    value: ScenarioValueData
+
+    @field_validator("key")
+    @classmethod
+    def _require_key(cls, value: str) -> str:
+        """Reject an input declaration without identity."""
+        if not value:
+            raise ValueError("benchmark input key must not be empty")
+        return value
+
+    @field_validator("value")
+    @classmethod
+    def _require_finite_scalar(cls, value: ScenarioValueData) -> ScenarioValueData:
+        """Reject non-finite numeric input values."""
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError("benchmark input values must be finite")
+        return value
+
+
+class BenchmarkExpected(BaseModel):
+    """The expected value declared by a benchmark case."""
+
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    value: ScenarioValueData
+    notes: str | None = None
+
+    @field_validator("value")
+    @classmethod
+    def _require_finite_scalar(cls, value: ScenarioValueData) -> ScenarioValueData:
+        """Reject non-finite numeric expected values."""
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError("benchmark expected values must be finite")
+        return value
+
+    @field_validator("notes")
+    @classmethod
+    def _reject_empty_notes(cls, value: str | None) -> str | None:
+        """Do not encode absent notes as an empty string."""
+        if value == "":
+            raise ValueError("benchmark notes must be omitted or non-empty")
+        return value
+
+
+class BenchmarkManifest(BaseModel):
+    """Structural declaration of one benchmark case.
+
+    The manifest carries no scientific content in the foundation: identity,
+    registered case pointer, quantity name, reference category, source,
+    per-case tolerance, inputs, and expected value.
     """
 
     model_config = ConfigDict(
@@ -82,12 +141,15 @@ class BenchmarkManifest(BaseModel):
     )
 
     manifest_id: str
+    case_id: str
     quantity: str
     reference_type: BenchmarkReferenceType
     source: str
     tolerance: BenchmarkTolerance
+    inputs: tuple[BenchmarkInput, ...] = ()
+    expected: BenchmarkExpected
 
-    @field_validator("manifest_id", "quantity", "source")
+    @field_validator("manifest_id", "case_id", "quantity", "source")
     @classmethod
     def _require_text(cls, value: str) -> str:
         """Reject a manifest that cannot be identified or traced."""
@@ -217,6 +279,8 @@ def load_manifest_file(path: str | Path) -> ManifestLoadResult:
 
 
 __all__ = [
+    "BenchmarkExpected",
+    "BenchmarkInput",
     "BenchmarkManifest",
     "BenchmarkReferenceType",
     "BenchmarkTolerance",

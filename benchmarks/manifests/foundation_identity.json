@@ -1,0 +1,22 @@
+{
+  "manifests": [
+    {
+      "manifest_id": "foundation_identity_001",
+      "case_id": "foundation.identity.v1",
+      "quantity": "duration",
+      "reference_type": "analytical",
+      "source": "flood-engine M1-T06 structural fixture",
+      "tolerance": {
+        "absolute": 1e-09,
+        "reason": "Identity case; the tolerance covers float serialization only."
+      },
+      "inputs": [
+        {"key": "value", "value": 5400.0}
+      ],
+      "expected": {
+        "value": 5400.0,
+        "notes": "Synthetic structural expected value; no scientific content."
+      }
+    }
+  ]
+}
