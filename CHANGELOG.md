@@ -36,6 +36,14 @@ method-registry states (`candidate` through `validated`) once sourced.
   traceability, and JSON round-trips for references, graphs, decisions,
   and parameters.
 
+### Added (M1-T03)
+
+- Diagnostics schema closure suite: JSON round-trips for Diagnostic,
+  DiagnosticCollection, FatalGate, and DiagnosticCodeDefinition, plus
+  exported-schema structure checks (required fields, closed code/severity
+  vocabularies, `additionalProperties: false`). No new API introduced
+  (`.mampro/05-m1-t03-diagnostics-closure.md`).
+
 ## [0.1.0] — 2026-08-15
 
 ### Added
