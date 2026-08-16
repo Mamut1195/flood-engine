@@ -12,6 +12,8 @@
     "DiagnosticCodeDefinition",
     "DiagnosticCollection",
     "FatalGate",
+    "QuantityDisplay",
+    "CanonicalQuantity",
     "SourceReference",
     "ProvenanceNode",
     "ProvenanceEdge",

@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "description": "One egress display pair: finite value in an explicit display unit.",
+  "properties": {
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    }
+  },
+  "required": [
+    "value",
+    "unit"
+  ],
+  "title": "QuantityDisplay",
+  "type": "object"
+}

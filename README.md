@@ -38,6 +38,7 @@ The current contract declares:
 | I-06 / V-06 | Method contracts/metadata/registry and deterministic schema export |
 | I-07 / V-07 | Adapter shells (CLI, registry loader, benchmark shell) and `schemas/v1` artifacts with drift gate |
 | I-08 | CI wiring and boundary/gate documentation |
+| M1-T01 | Canonical quantity serialization, curated display vocabulary, and SI egress boundary (`.mampro/03-m1-t01-units-spec.md`, `docs/units.md`) |
 
 ## Reproducible commands
 

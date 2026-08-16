@@ -7,6 +7,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import TYPE_CHECKING, cast
 
+from .kinds import QuantityKind, si_unit_of
 from .quantities import (
     Acceleration,
     Area,
@@ -15,6 +16,7 @@ from .quantities import (
     Length,
     Mass,
     Pressure,
+    QuantityFloat,
     RainfallIntensity,
     Speed,
 )
@@ -22,19 +24,6 @@ from .registry import get_application_registry
 
 if TYPE_CHECKING:
     from pint import Quantity, UnitRegistry
-
-# These target units are the canonical SI units declared by
-# `.mampro/00-project.md`.  They are boundary destinations, not external-unit
-# defaults: callers must provide a Quantity with its unit already attached.
-_SI_LENGTH = "meter"
-_SI_AREA = "meter ** 2"
-_SI_DURATION = "second"
-_SI_MASS = "kilogram"
-_SI_PRESSURE = "pascal"
-_SI_DISCHARGE = "meter ** 3 / second"
-_SI_SPEED = "meter / second"
-_SI_ACCELERATION = "meter / second ** 2"
-_SI_RAINFALL_INTENSITY = "meter / second"
 
 # Pint's documented scalar magnitude types without NumPy are complex, float,
 # int, Decimal, and Fraction.  The project deliberately has no NumPy dependency
@@ -101,7 +90,7 @@ def _require_finite(value: Quantity[float], registry: UnitRegistry[float]) -> No
         raise ValueError("quantity magnitude must be finite")
 
 
-def _canonicalize(value: object, si_unit: str) -> Quantity[float]:
+def _canonicalize(value: object, si_unit: str) -> QuantityFloat:
     """Validate and perform the single ingress conversion to an SI unit."""
     registry = get_application_registry()
     quantity = _application_quantity(value, registry)
@@ -115,49 +104,74 @@ def _canonicalize(value: object, si_unit: str) -> Quantity[float]:
     return canonical
 
 
+def canonicalize_quantity(kind: QuantityKind, value: QuantityFloat) -> QuantityFloat:
+    """Normalize any supported quantity kind to canonical SI at ingress.
+
+    This is the kind-dispatched form of the per-kind functions. It performs
+    the single boundary conversion and inherits the ownership, scalar
+    magnitude, and finiteness validation. The SI destinations are owned by
+    ``flood_engine.units.kinds`` so ingress and serialization never drift.
+    """
+    return _canonicalize(value, si_unit_of(kind))
+
+
+def validate_boundary_quantity(value: object) -> QuantityFloat:
+    """Validate ownership, scalar magnitude, and finiteness without converting."""
+    registry = get_application_registry()
+    quantity = _application_quantity(value, registry)
+    validate_quantity_magnitude(quantity)
+    _require_finite(quantity, registry)
+    return quantity
+
+
+def require_finite_quantity(value: QuantityFloat) -> None:
+    """Reject non-finite or non-scalar magnitudes at any boundary."""
+    _require_finite(value, get_application_registry())
+
+
 def canonicalize_length(value: Length) -> Length:
     """Normalize a length quantity to metres at the engine ingress boundary."""
-    return _canonicalize(value, _SI_LENGTH)
+    return _canonicalize(value, si_unit_of(QuantityKind.LENGTH))
 
 
 def canonicalize_area(value: Area) -> Area:
     """Normalize an area quantity to square metres at engine ingress."""
-    return _canonicalize(value, _SI_AREA)
+    return _canonicalize(value, si_unit_of(QuantityKind.AREA))
 
 
 def canonicalize_duration(value: Duration) -> Duration:
     """Normalize a duration quantity to seconds at the engine ingress boundary."""
-    return _canonicalize(value, _SI_DURATION)
+    return _canonicalize(value, si_unit_of(QuantityKind.DURATION))
 
 
 def canonicalize_mass(value: Mass) -> Mass:
     """Normalize a mass quantity to kilograms at the engine ingress boundary."""
-    return _canonicalize(value, _SI_MASS)
+    return _canonicalize(value, si_unit_of(QuantityKind.MASS))
 
 
 def canonicalize_pressure(value: Pressure) -> Pressure:
     """Normalize a pressure quantity to pascals at engine ingress."""
-    return _canonicalize(value, _SI_PRESSURE)
+    return _canonicalize(value, si_unit_of(QuantityKind.PRESSURE))
 
 
 def canonicalize_discharge(value: Discharge) -> Discharge:
     """Normalize a discharge quantity to cubic metres per second."""
-    return _canonicalize(value, _SI_DISCHARGE)
+    return _canonicalize(value, si_unit_of(QuantityKind.DISCHARGE))
 
 
 def canonicalize_speed(value: Speed) -> Speed:
     """Normalize a speed quantity to metres per second at engine ingress."""
-    return _canonicalize(value, _SI_SPEED)
+    return _canonicalize(value, si_unit_of(QuantityKind.SPEED))
 
 
 def canonicalize_acceleration(value: Acceleration) -> Acceleration:
     """Normalize an acceleration quantity to metres per second squared."""
-    return _canonicalize(value, _SI_ACCELERATION)
+    return _canonicalize(value, si_unit_of(QuantityKind.ACCELERATION))
 
 
 def canonicalize_rainfall_intensity(value: RainfallIntensity) -> RainfallIntensity:
     """Normalize rainfall intensity to metres per second at engine ingress."""
-    return _canonicalize(value, _SI_RAINFALL_INTENSITY)
+    return _canonicalize(value, si_unit_of(QuantityKind.RAINFALL_INTENSITY))
 
 
 __all__ = [
@@ -168,7 +182,10 @@ __all__ = [
     "canonicalize_length",
     "canonicalize_mass",
     "canonicalize_pressure",
+    "canonicalize_quantity",
     "canonicalize_rainfall_intensity",
     "canonicalize_speed",
+    "require_finite_quantity",
+    "validate_boundary_quantity",
     "validate_quantity_magnitude",
 ]

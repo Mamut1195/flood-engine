@@ -26,13 +26,28 @@ def get_application_registry() -> UnitRegistry[float]:
                 # The project contract selects Pint and one application
                 # registry.  Keeping this constructor in this module prevents
                 # scientific namespaces from creating another registry.
-                # ``None`` avoids loading a definition file; the core remains
-                # in-memory and defines only its canonical SI vocabulary.
+                # ``None`` avoids loading a definition file; the core defines
+                # its canonical SI vocabulary plus a curated display
+                # vocabulary of exact definitions only.
                 registry: UnitRegistry[float] = UnitRegistry(None)
                 registry.define("meter = [length] = m")
                 registry.define("second = [time] = s")
                 registry.define("kilogram = [mass] = kg")
                 registry.define("pascal = kilogram / meter / second ** 2 = Pa")
+                # Curated display vocabulary.  Every definition below is an
+                # exact metrological multiple, not an empirical value:
+                # BIPM SI Brochure, 9th edition (2019), table 8 (minute,
+                # hour, day, hectare, litre) and the SI prefix table
+                # (milli, centi, kilo).  No other display unit may be added
+                # without its cited exact definition (M1-T01 spec §3).
+                registry.define("minute = 60 * second = min")
+                registry.define("hour = 60 * minute = hr")
+                registry.define("day = 24 * hour = d")
+                registry.define("millimeter = meter / 1000 = mm")
+                registry.define("centimeter = meter / 100 = cm")
+                registry.define("kilometer = 1000 * meter = km")
+                registry.define("hectare = 10000 * meter ** 2 = ha")
+                registry.define("liter = meter ** 3 / 1000 = L")
                 cast(
                     Callable[[UnitRegistry[float]], None],
                     set_application_registry,

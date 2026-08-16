@@ -4,6 +4,25 @@ Notable structural changes to this foundation package are recorded here.
 Scientific methods are not versioned through this file; they follow the
 method-registry states (`candidate` through `validated`) once sourced.
 
+## [Unreleased]
+
+### Added (M1-T01)
+
+- Canonical quantity serialization (`CanonicalQuantity`, `QuantityDisplay`)
+  following `DATA_MODEL.md` §5, exported as new `schemas/v1` roots.
+- Curated display vocabulary with exact definitions (minute, hour, day,
+  millimeter, centimeter, kilometer, hectare, liter; BIPM SI Brochure 9th
+  ed., table 8 and prefix table).
+- Kind-dispatched ingress (`canonicalize_quantity`) and egress (`to_display`)
+  boundaries sharing the SI destinations owned by `units/kinds.py`.
+- M1-T01 contract suite: 34 tests for serialization, round-trip, finiteness,
+  registry ownership, and dimensional mismatch propagation.
+
+### Notes
+
+- No formula, coefficient, or scientific expected value was introduced; the
+  display vocabulary contains exact metrological definitions only.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

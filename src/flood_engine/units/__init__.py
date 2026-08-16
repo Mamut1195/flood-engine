@@ -1,4 +1,4 @@
-"""Typed Pint quantities and the in-memory SI ingress boundary."""
+"""Typed Pint quantities, the in-memory SI boundary, and canonical records."""
 
 from typing import TYPE_CHECKING
 
@@ -11,9 +11,13 @@ from .canonical import (
     canonicalize_length,
     canonicalize_mass,
     canonicalize_pressure,
+    canonicalize_quantity,
     canonicalize_rainfall_intensity,
     canonicalize_speed,
+    require_finite_quantity,
+    validate_boundary_quantity,
 )
+from .kinds import QuantityKind, si_unit_of
 from .quantities import (
     Acceleration,
     Area,
@@ -25,6 +29,13 @@ from .quantities import (
     QuantityFloat,
     RainfallIntensity,
     Speed,
+)
+from .serialization import (
+    CanonicalQuantity,
+    QuantityDisplay,
+    canonical_to_quantity,
+    quantity_to_canonical,
+    to_display,
 )
 
 if TYPE_CHECKING:
@@ -47,14 +58,18 @@ __all__ = [
     "Q_",
     "Acceleration",
     "Area",
+    "CanonicalQuantity",
     "Discharge",
     "Duration",
     "Length",
     "Mass",
     "Pressure",
+    "QuantityDisplay",
     "QuantityFloat",
+    "QuantityKind",
     "RainfallIntensity",
     "Speed",
+    "canonical_to_quantity",
     "canonicalize_acceleration",
     "canonicalize_area",
     "canonicalize_discharge",
@@ -62,7 +77,13 @@ __all__ = [
     "canonicalize_length",
     "canonicalize_mass",
     "canonicalize_pressure",
+    "canonicalize_quantity",
     "canonicalize_rainfall_intensity",
     "canonicalize_speed",
+    "quantity_to_canonical",
+    "require_finite_quantity",
+    "si_unit_of",
+    "to_display",
     "ureg",
+    "validate_boundary_quantity",
 ]

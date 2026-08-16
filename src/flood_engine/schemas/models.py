@@ -31,6 +31,7 @@ from flood_engine.provenance import (
     ProvenanceNode,
     SourceReference,
 )
+from flood_engine.units import CanonicalQuantity, QuantityDisplay
 
 #: Foundation schema version for the M0 root contracts.
 FOUNDATION_SCHEMA_VERSION = "1.0.0"
@@ -41,6 +42,8 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     DiagnosticCodeDefinition,
     DiagnosticCollection,
     FatalGate,
+    QuantityDisplay,
+    CanonicalQuantity,
     SourceReference,
     ProvenanceNode,
     ProvenanceEdge,
