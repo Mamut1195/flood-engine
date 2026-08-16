@@ -1,6 +1,7 @@
 """Immutable scientific lifecycle, origin, missingness, and decision values."""
 
 from .decisions import EngineeringDecision
+from .hashing import canonical_hash, canonical_json
 from .lifecycle import (
     Applicability,
     CalculationResult,
@@ -18,11 +19,13 @@ from .missingness import (
     MissingReason,
 )
 from .origins import Origin, OriginKind, OriginType
+from .parameters import EngineeringParameter
 
 __all__ = [
     "Applicability",
     "CalculationResult",
     "EngineeringDecision",
+    "EngineeringParameter",
     "InputDefinition",
     "InputValue",
     "InputValueData",
@@ -36,4 +39,6 @@ __all__ = [
     "OriginKind",
     "OriginType",
     "ResolvedInputSnapshot",
+    "canonical_hash",
+    "canonical_json",
 ]

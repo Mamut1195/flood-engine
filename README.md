@@ -39,6 +39,7 @@ The current contract declares:
 | I-07 / V-07 | Adapter shells (CLI, registry loader, benchmark shell) and `schemas/v1` artifacts with drift gate |
 | I-08 | CI wiring and boundary/gate documentation |
 | M1-T01 | Canonical quantity serialization, curated display vocabulary, and SI egress boundary (`.mampro/03-m1-t01-units-spec.md`, `docs/units.md`) |
+| M1-T02 | Canonical hashing, `EngineeringParameter` traceability, and provenance serialization (`.mampro/04-m1-t02-provenance-spec.md`) |
 
 ## Reproducible commands
 

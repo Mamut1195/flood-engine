@@ -10,7 +10,7 @@ from .catalog import (
     FoundationDiagnosticCode,
     get_code_definition,
 )
-from .collection import DiagnosticCollection, FatalGate
+from .collection import DiagnosticCollection, FatalGate, merge_collections
 from .model import SEVERITY_ORDER, Diagnostic, Severity
 
 __all__ = [
@@ -27,4 +27,5 @@ __all__ = [
     "FoundationDiagnosticCode",
     "Severity",
     "get_code_definition",
+    "merge_collections",
 ]

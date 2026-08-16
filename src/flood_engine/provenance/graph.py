@@ -79,6 +79,33 @@ class ProvenanceGraph(BaseModel):
                 return node.kind
         return None
 
+    def upstream_of(self, node_id: str) -> tuple[str, ...]:
+        """Return the transitive upstream closure of a node.
+
+        The closure is ordered deterministically by the supplied node order.
+        An absent node identity yields an empty closure instead of a guess.
+        """
+        node_ids = self.node_ids
+        if node_id not in set(node_ids):
+            return ()
+
+        order_index = {nid: index for index, nid in enumerate(node_ids)}
+        predecessors: dict[str, list[str]] = {nid: [] for nid in node_ids}
+        for edge in self.edges:
+            if edge.upstream_id in order_index and (edge.downstream_id in order_index):
+                predecessors[edge.downstream_id].append(edge.upstream_id)
+
+        seen: set[str] = set()
+        pending = list(predecessors[node_id])
+        while pending:
+            current = pending.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            pending.extend(predecessors[current])
+
+        return tuple(sorted(seen, key=order_index.__getitem__))
+
     def topological_order(self) -> tuple[str, ...]:
         """Return a stable upstream-to-downstream order for a valid graph."""
         if not self.is_valid:

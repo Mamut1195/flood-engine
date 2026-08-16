@@ -113,4 +113,29 @@ class DiagnosticCollection(BaseModel):
         return len(self.diagnostics)
 
 
-__all__ = ["DiagnosticCollection", "FatalGate"]
+def merge_collections(*collections: DiagnosticCollection) -> DiagnosticCollection:
+    """Merge collections preserving deterministic first-seen order.
+
+    Diagnostics that repeat with identical code, severity, text, and
+    references are kept once; nothing is silently dropped otherwise.
+    """
+    items: list[Diagnostic] = []
+    seen: set[tuple[str, str, str, str, str | None, str | None, str | None]] = set()
+    for collection in collections:
+        for diagnostic in collection.items:
+            key = (
+                diagnostic.code.value,
+                diagnostic.severity.value,
+                diagnostic.message,
+                diagnostic.remediation,
+                diagnostic.entity_id,
+                diagnostic.field,
+                diagnostic.source,
+            )
+            if key not in seen:
+                seen.add(key)
+                items.append(diagnostic)
+    return DiagnosticCollection(diagnostics=tuple(items))
+
+
+__all__ = ["DiagnosticCollection", "FatalGate", "merge_collections"]

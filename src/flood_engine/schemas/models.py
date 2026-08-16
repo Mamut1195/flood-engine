@@ -16,7 +16,7 @@ from flood_engine.diagnostics import (
     DiagnosticCollection,
     FatalGate,
 )
-from flood_engine.domain import EngineeringDecision
+from flood_engine.domain import EngineeringDecision, EngineeringParameter
 from flood_engine.methods import (
     MethodContract,
     MethodInputSpec,
@@ -49,6 +49,7 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     ProvenanceEdge,
     ProvenanceGraph,
     EngineeringDecision,
+    EngineeringParameter,
     MethodInputSpec,
     MethodOutputSpec,
     MethodContract,

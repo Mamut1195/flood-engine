@@ -23,6 +23,19 @@ method-registry states (`candidate` through `validated`) once sourced.
 - No formula, coefficient, or scientific expected value was introduced; the
   display vocabulary contains exact metrological definitions only.
 
+### Added (M1-T02)
+
+- Canonical hashing for frozen domain models (`canonical_json`,
+  `canonical_hash`) with documented canonicalization rules and explicit
+  field exclusion (DATA_MODEL §22).
+- `EngineeringParameter` with origin-dependent provenance rules, explicit
+  adoption requirements, and deterministic upstream tracing
+  (`ProvenanceGraph.upstream_of`).
+- Shared `merge_collections` diagnostic helper.
+- M1-T02 contract suites: hash stability/sensitivity, parameter
+  traceability, and JSON round-trips for references, graphs, decisions,
+  and parameters.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

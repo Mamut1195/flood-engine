@@ -13,6 +13,7 @@ from flood_engine.diagnostics import (
     FoundationDiagnosticCode,
     Severity,
 )
+from flood_engine.diagnostics.collection import merge_collections
 from flood_engine.provenance import ProvenanceGraph, ProvenanceNodeKind
 
 from .origins import Origin
@@ -101,7 +102,7 @@ class EngineeringDecision(BaseModel):
         object.__setattr__(
             self,
             "diagnostics",
-            _merge_diagnostics(
+            merge_collections(
                 self.diagnostics,
                 DiagnosticCollection(diagnostics=tuple(generated)),
             ),
@@ -125,27 +126,6 @@ def _decision_provenance_diagnostic(
         remediation=remediation,
         entity_id=entity_id,
     )
-
-
-def _merge_diagnostics(*collections: DiagnosticCollection) -> DiagnosticCollection:
-    """Merge collections while retaining deterministic first-seen order."""
-    items: list[Diagnostic] = []
-    seen: set[tuple[str, str, str, str, str | None, str | None, str | None]] = set()
-    for collection in collections:
-        for diagnostic in collection.items:
-            key = (
-                diagnostic.code.value,
-                diagnostic.severity.value,
-                diagnostic.message,
-                diagnostic.remediation,
-                diagnostic.entity_id,
-                diagnostic.field,
-                diagnostic.source,
-            )
-            if key not in seen:
-                seen.add(key)
-                items.append(diagnostic)
-    return DiagnosticCollection(diagnostics=tuple(items))
 
 
 __all__ = ["EngineeringDecision"]

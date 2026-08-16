@@ -19,6 +19,7 @@
     "ProvenanceEdge",
     "ProvenanceGraph",
     "EngineeringDecision",
+    "EngineeringParameter",
     "MethodInputSpec",
     "MethodOutputSpec",
     "MethodContract",
