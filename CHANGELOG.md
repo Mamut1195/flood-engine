@@ -56,6 +56,18 @@ method-registry states (`candidate` through `validated`) once sourced.
   and golden fixtures for full/empty/missing-reference/invalid-range loads.
 - `FOUNDATION_SCHEMA_VERSION` bumped to 1.1.0 (compatible additions).
 
+### Added (M1-T05)
+
+- Base entities without GIS: `Watershed`, `Subbasin` (missingness rules),
+  `RainfallEvent` (tz-aware strictly-increasing uniform-step series,
+  non-negative intensities), `Hydrograph` (negative discharge flagged as a
+  warning), `Scenario`/`ScenarioOverride`/`ResolvedScenario` (declarative
+  inheritance, unique override paths) (`.mampro/07-m1-t05-entities-spec.md`).
+- Shared `EntityModel` base and entity-node provenance diagnostic helper.
+- Seven new `schemas/v1` roots; `FOUNDATION_SCHEMA_VERSION` 1.2.0.
+- M1-T05 contract suite: round-trips, missingness, time ordering, uniform
+  timestep, negativity handling, and immutability.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

@@ -20,6 +20,13 @@
     "ProvenanceGraph",
     "EngineeringDecision",
     "EngineeringParameter",
+    "Watershed",
+    "Subbasin",
+    "RainfallEvent",
+    "Hydrograph",
+    "Scenario",
+    "ScenarioOverride",
+    "ResolvedScenario",
     "MethodInputSpec",
     "MethodOutputSpec",
     "MethodRange",
@@ -28,5 +35,5 @@
     "MethodRegistryEntry",
     "MethodRegistry"
   ],
-  "schema_version": "1.1.0"
+  "schema_version": "1.2.0"
 }

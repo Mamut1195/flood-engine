@@ -42,6 +42,7 @@ The current contract declares:
 | M1-T02 | Canonical hashing, `EngineeringParameter` traceability, and provenance serialization (`.mampro/04-m1-t02-provenance-spec.md`) |
 | M1-T03 | Diagnostics schema closure suite; no new API (`.mampro/05-m1-t03-diagnostics-closure.md`) |
 | M1-T04 | Complete registry contract (ranges, applicability, function), state rules, and golden loads (`.mampro/06-m1-t04-registry-spec.md`) |
+| M1-T05 | Base entities watershed/rainfall/hydrograph/scenario with schema roots (`.mampro/07-m1-t05-entities-spec.md`) |
 
 ## Reproducible commands
 

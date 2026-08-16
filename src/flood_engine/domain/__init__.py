@@ -2,6 +2,7 @@
 
 from .decisions import EngineeringDecision
 from .hashing import canonical_hash, canonical_json
+from .hydrographs import Hydrograph
 from .lifecycle import (
     Applicability,
     CalculationResult,
@@ -20,12 +21,22 @@ from .missingness import (
 )
 from .origins import Origin, OriginKind, OriginType
 from .parameters import EngineeringParameter
+from .rainfall import RainfallEvent
+from .scenarios import (
+    ResolvedScenario,
+    Scenario,
+    ScenarioOverride,
+    ScenarioValue,
+    ScenarioValueData,
+)
+from .watersheds import Subbasin, Watershed
 
 __all__ = [
     "Applicability",
     "CalculationResult",
     "EngineeringDecision",
     "EngineeringParameter",
+    "Hydrograph",
     "InputDefinition",
     "InputValue",
     "InputValueData",
@@ -38,7 +49,15 @@ __all__ = [
     "Origin",
     "OriginKind",
     "OriginType",
+    "RainfallEvent",
     "ResolvedInputSnapshot",
+    "ResolvedScenario",
+    "Scenario",
+    "ScenarioOverride",
+    "ScenarioValue",
+    "ScenarioValueData",
+    "Subbasin",
+    "Watershed",
     "canonical_hash",
     "canonical_json",
 ]

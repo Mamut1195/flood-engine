@@ -16,7 +16,17 @@ from flood_engine.diagnostics import (
     DiagnosticCollection,
     FatalGate,
 )
-from flood_engine.domain import EngineeringDecision, EngineeringParameter
+from flood_engine.domain import (
+    EngineeringDecision,
+    EngineeringParameter,
+    Hydrograph,
+    RainfallEvent,
+    ResolvedScenario,
+    Scenario,
+    ScenarioOverride,
+    Subbasin,
+    Watershed,
+)
 from flood_engine.methods import (
     MethodContract,
     MethodInputSpec,
@@ -37,7 +47,9 @@ from flood_engine.units import CanonicalQuantity, QuantityDisplay
 #: Foundation schema version for the M0 root contracts.
 #: Bumped to 1.1.0 by M1-T04: backward-compatible field additions
 #: (MethodRange, input ranges, applicability, function pointer).
-FOUNDATION_SCHEMA_VERSION = "1.1.0"
+#: Bumped to 1.2.0 by M1-T05: new entity roots (watershed, rainfall,
+#: hydrograph, scenario families).
+FOUNDATION_SCHEMA_VERSION = "1.2.0"
 
 #: Root models exported deterministically by ``flood_engine.schemas.export``.
 FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
@@ -53,6 +65,13 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     ProvenanceGraph,
     EngineeringDecision,
     EngineeringParameter,
+    Watershed,
+    Subbasin,
+    RainfallEvent,
+    Hydrograph,
+    Scenario,
+    ScenarioOverride,
+    ResolvedScenario,
     MethodInputSpec,
     MethodOutputSpec,
     MethodRange,

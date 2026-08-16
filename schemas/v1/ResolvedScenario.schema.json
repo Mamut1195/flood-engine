@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "CanonicalQuantity": {
+      "additionalProperties": false,
+      "description": "Persistable canonical record of a dimensional quantity.\n\n``value_si`` holds the finite magnitude in the kind's canonical SI unit.\n``display`` is optional egress metadata; when present it was produced by\na single SI-to-display conversion at the boundary.",
+      "properties": {
+        "display": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuantityDisplay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantity": {
+          "$ref": "#/$defs/QuantityKind"
+        },
+        "value_si": {
+          "title": "Value Si",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value_si",
+        "quantity"
+      ],
+      "title": "CanonicalQuantity",
+      "type": "object"
+    },
+    "QuantityDisplay": {
+      "additionalProperties": false,
+      "description": "One egress display pair: finite value in an explicit display unit.",
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "QuantityDisplay",
+      "type": "object"
+    },
+    "QuantityKind": {
+      "description": "Closed set of dimensional quantity kinds owned by the units boundary.",
+      "enum": [
+        "length",
+        "area",
+        "duration",
+        "mass",
+        "pressure",
+        "discharge",
+        "speed",
+        "acceleration",
+        "rainfall_intensity"
+      ],
+      "title": "QuantityKind",
+      "type": "string"
+    },
+    "ScenarioOverride": {
+      "additionalProperties": false,
+      "description": "One declared override applied over a parent scenario.",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/ScenarioValueData"
+        }
+      },
+      "required": [
+        "path",
+        "value"
+      ],
+      "title": "ScenarioOverride",
+      "type": "object"
+    },
+    "ScenarioValueData": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CanonicalQuantity"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable flat result of resolving one scenario chain.",
+  "properties": {
+    "resolved_at": {
+      "format": "date-time",
+      "title": "Resolved At",
+      "type": "string"
+    },
+    "resolved_values": {
+      "items": {
+        "$ref": "#/$defs/ScenarioOverride"
+      },
+      "title": "Resolved Values",
+      "type": "array"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "resolved_values",
+    "resolved_at"
+  ],
+  "title": "ResolvedScenario",
+  "type": "object"
+}
