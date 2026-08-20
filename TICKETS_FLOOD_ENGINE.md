@@ -17,7 +17,7 @@ generators/migrations.
 |---|---|---|
 | M0 | T01 | DONE |
 | M1 | T01–T06 | DONE |
-| M2 | T01–T06 | T01 DONE (próximo: M2-T02) |
+| M2 | T01–T06 | T01–T02 DONE (próximo: M2-T03) |
 | M3 | T01–T06 | TODO |
 | M10 | T01, T02, T04, T05 | TODO |
 
@@ -196,7 +196,7 @@ values remain unchanged.
 
 **Deliverables:** rainfall models/QC.
 
-## M2-T02 — Extracción de series de extremos — TODO
+## M2-T02 — Extracción de series de extremos — DONE
 
 **Goal:** Extracción de series de extremos.
 

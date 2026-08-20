@@ -28,6 +28,37 @@
           {"output_id": "travel_time", "quantity": "duration"}
         ]
       }
+    },
+    {
+      "metadata": {
+        "method_id": "hydrology.extremes.annual_maxima",
+        "version": "1",
+        "category": "hydrology",
+        "name": "Annual maxima extraction (structural recipe)",
+        "status": "candidate",
+        "applicability": [
+          "Deterministic data-reduction recipe over a raw rainfall series.",
+          "Water year start, completeness threshold, and incomplete-year policy are declared by the caller."
+        ],
+        "limitations": [
+          "Structural candidate without an adopted source; carries no statistical frequency claim.",
+          "POT extraction is not implemented by this recipe."
+        ],
+        "function": "flood_engine.hydrology.rainfall.extremes.extract_annual_maxima"
+      },
+      "contract": {
+        "method_id": "hydrology.extremes.annual_maxima",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "rainfall_series",
+            "quantity": "rainfall_intensity"
+          }
+        ],
+        "outputs": [
+          {"output_id": "annual_maxima", "quantity": "rainfall_intensity"}
+        ]
+      }
     }
   ]
 }

@@ -109,6 +109,33 @@ method-registry states (`candidate` through `validated`) once sourced.
   conversion was introduced; all findings reuse the closed boundary code
   `FE-BOUNDARY-001` without extending the diagnostic catalog.
 
+### Added (M2-T02)
+
+- Annual maxima extraction models in `domain/extremes.py`:
+  `ExtractionRecipe` (caller-declared water year start month, completeness
+  threshold, and incomplete-year policy; no defaults), `AnnualMaximaEntry`,
+  and `AnnualMaximaResult` with the entity provenance-node rule
+  (`.mampro/10-m2-t02-extremes-spec.md`).
+- Deterministic `extract_annual_maxima` in `hydrology/rainfall/extremes.py`
+  with the documented start-year water year labeling convention, first-tie
+  determinism, all-missing years that never invent a maximum, bounded
+  exclusion/empty/empty-result diagnostics, and a derived provenance edge.
+- Structural `candidate` registry entry
+  `hydrology.extremes.annual_maxima` (version 1) in the distributed sample
+  registry; the M1-T04 golden now expects both entries.
+- New schema roots `ExtractionRecipe`, `AnnualMaximaEntry`, and
+  `AnnualMaximaResult`; `FOUNDATION_SCHEMA_VERSION` bumped to 1.4.0
+  (compatible additions).
+- M2-T02 contract suite: hand-computed annual maxima, water year boundary
+  dates, completeness policies, all-missing years, tie determinism,
+  provenance, and recipe round-trip.
+
+### Notes (M2-T02)
+
+- POT extraction remains unimplemented by design; `ExtractionKind` is a
+  closed enum that a future sourced ticket may extend. No statistical
+  frequency claim is attached to the extraction.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

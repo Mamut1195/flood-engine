@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "ExtractionKind": {
+      "description": "Closed extraction-recipe vocabulary; POT belongs to a sourced ticket.",
+      "enum": [
+        "annual_maxima"
+      ],
+      "title": "ExtractionKind",
+      "type": "string"
+    },
+    "IncompleteYearPolicy": {
+      "description": "Explicit fate of water years below the declared completeness rule.",
+      "enum": [
+        "exclude",
+        "include"
+      ],
+      "title": "IncompleteYearPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Caller-declared rules for one annual maxima extraction.\n\nEvery rule is required: the engine never defaults a water year\nconvention, a completeness threshold, or an incomplete-year policy.",
+  "properties": {
+    "incomplete_policy": {
+      "$ref": "#/$defs/IncompleteYearPolicy"
+    },
+    "kind": {
+      "$ref": "#/$defs/ExtractionKind"
+    },
+    "minimum_observations_per_year": {
+      "title": "Minimum Observations Per Year",
+      "type": "integer"
+    },
+    "water_year_start_month": {
+      "title": "Water Year Start Month",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kind",
+    "water_year_start_month",
+    "minimum_observations_per_year",
+    "incomplete_policy"
+  ],
+  "title": "ExtractionRecipe",
+  "type": "object"
+}

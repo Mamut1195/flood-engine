@@ -45,6 +45,7 @@ The current contract declares:
 | M1-T05 | Base entities watershed/rainfall/hydrograph/scenario with schema roots (`.mampro/07-m1-t05-entities-spec.md`) |
 | M1-T06 | Benchmark harness: runner, foundation cases, `benchmark run` CLI (`.mampro/08-m1-t06-benchmark-spec.md`) |
 | M2-T01 | Raw rainfall series, deterministic QC report, and provenance-carrying aggregation (`.mampro/09-m2-t01-rainfall-qc-spec.md`, `docs/verification/M2-T01.md`) |
+| M2-T02 | Annual maxima extraction with caller-declared water year/completeness recipe and registry entry (`.mampro/10-m2-t02-extremes-spec.md`, `docs/verification/M2-T02.md`) |
 
 ## Reproducible commands
 

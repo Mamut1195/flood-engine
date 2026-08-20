@@ -1,6 +1,13 @@
 """Immutable scientific lifecycle, origin, missingness, and decision values."""
 
 from .decisions import EngineeringDecision
+from .extremes import (
+    AnnualMaximaEntry,
+    AnnualMaximaResult,
+    ExtractionKind,
+    ExtractionRecipe,
+    IncompleteYearPolicy,
+)
 from .hashing import canonical_hash, canonical_json
 from .hydrographs import Hydrograph
 from .lifecycle import (
@@ -33,11 +40,16 @@ from .scenarios import (
 from .watersheds import Subbasin, Watershed
 
 __all__ = [
+    "AnnualMaximaEntry",
+    "AnnualMaximaResult",
     "Applicability",
     "CalculationResult",
     "EngineeringDecision",
     "EngineeringParameter",
+    "ExtractionKind",
+    "ExtractionRecipe",
     "Hydrograph",
+    "IncompleteYearPolicy",
     "InputDefinition",
     "InputValue",
     "InputValueData",

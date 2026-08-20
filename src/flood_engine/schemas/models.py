@@ -17,8 +17,11 @@ from flood_engine.diagnostics import (
     FatalGate,
 )
 from flood_engine.domain import (
+    AnnualMaximaEntry,
+    AnnualMaximaResult,
     EngineeringDecision,
     EngineeringParameter,
+    ExtractionRecipe,
     Hydrograph,
     RainfallEvent,
     RainfallQCReport,
@@ -52,7 +55,9 @@ from flood_engine.units import CanonicalQuantity, QuantityDisplay
 #: Bumped to 1.2.0 by M1-T05: new entity roots (watershed, rainfall,
 #: hydrograph, scenario families).
 #: Bumped to 1.3.0 by M2-T01: new roots RainfallSeries and RainfallQCReport.
-FOUNDATION_SCHEMA_VERSION = "1.3.0"
+#: Bumped to 1.4.0 by M2-T02: new roots ExtractionRecipe, AnnualMaximaEntry,
+#: and AnnualMaximaResult.
+FOUNDATION_SCHEMA_VERSION = "1.4.0"
 
 #: Root models exported deterministically by ``flood_engine.schemas.export``.
 FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
@@ -73,6 +78,9 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     RainfallEvent,
     RainfallSeries,
     RainfallQCReport,
+    ExtractionRecipe,
+    AnnualMaximaEntry,
+    AnnualMaximaResult,
     Hydrograph,
     Scenario,
     ScenarioOverride,

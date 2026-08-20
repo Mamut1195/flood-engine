@@ -98,5 +98,8 @@ def test_m1t04_distributed_sample_document_loads_cleanly() -> None:
     result = load_registry_file(DISTRIBUTED_SAMPLES)
 
     assert result.is_valid
-    assert result.registry.method_ids == ("foundation.sample_structural",)
+    assert result.registry.method_ids == (
+        "foundation.sample_structural",
+        "hydrology.extremes.annual_maxima",
+    )
     assert result.diagnostics.items == ()
