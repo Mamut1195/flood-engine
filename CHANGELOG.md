@@ -136,6 +136,36 @@ method-registry states (`candidate` through `validated`) once sourced.
   closed enum that a future sourced ticket may extend. No statistical
   frequency claim is attached to the extraction.
 
+### Added (M2-T03)
+
+- First adopted scientific formulas of the project, each with an explicit
+  source recorded in `.mampro/11-m2-t03-frequency-spec.md` §1: Gumbel and
+  GEV fitted by L-moments (Hosking 1990; unbiased PWM of Landwehr et al.
+  1979), lognormal fitted by moments of the log variate (Chow, Maidment &
+  Mays 1988), with the stdlib `statistics.NormalDist` for the normal
+  cdf/ppf.
+- `hydrology.frequency` package: `Distribution`/`Estimator` protocols,
+  `sample_lmoments`/`sample_first_lmoments`, frozen `GumbelDistribution`,
+  `GevDistribution` (Hosking convention with the exact Gumbel limit at
+  zero shape), and `LognormalDistribution`, all with cdf/ppf/return_level
+  and numerical guards; dimensional values cross these APIs only as
+  `CanonicalQuantity`.
+- Sourced registry document `method_registry/v1/frequency-distributions.json`
+  with three `implemented` entries carrying references, function pointers,
+  and validation case identifiers.
+- M2-T03 contract suites: independent expected values (exact-fraction PWM
+  derivation recorded in `docs/verification/M2-T03.md`), analytical cdf
+  anchors, cdf/ppf round-trips, monotonicity, GEV support boundaries, and
+  pathological-sample guards.
+
+### Notes (M2-T03)
+
+- Sources were adopted by an explicit boundary decision (2026-08-19); no
+  coefficient, tolerance, or expected value is treated as adopted beyond
+  the fixtures documented in the verification report.
+- No schema roots were added: fitted distributions are method values, not
+  domain entities; `FOUNDATION_SCHEMA_VERSION` remains 1.4.0.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added

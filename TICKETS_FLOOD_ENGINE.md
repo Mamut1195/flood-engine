@@ -17,7 +17,7 @@ generators/migrations.
 |---|---|---|
 | M0 | T01 | DONE |
 | M1 | T01–T06 | DONE |
-| M2 | T01–T06 | T01–T02 DONE (próximo: M2-T03) |
+| M2 | T01–T06 | T01–T03 DONE (próximo: M2-T04) |
 | M3 | T01–T06 | TODO |
 | M10 | T01, T02, T04, T05 | TODO |
 
@@ -214,7 +214,7 @@ year policy visible.
 
 **Deliverables:** extremes module + registry entries.
 
-## M2-T03 — Distribuciones Gumbel, GEV y Lognormal — TODO
+## M2-T03 — Distribuciones Gumbel, GEV y Lognormal — DONE
 
 **Goal:** Distribuciones Gumbel, GEV y Lognormal.
 

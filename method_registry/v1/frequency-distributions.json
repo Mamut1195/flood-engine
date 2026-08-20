@@ -1,0 +1,152 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "method_id": "hydrology.frequency.gumbel_lmoments",
+        "version": "1",
+        "category": "hydrology",
+        "name": "Gumbel (maxima) frequency distribution fitted by L-moments",
+        "status": "implemented",
+        "references": [
+          {
+            "reference_id": "hosking-1990",
+            "citation": "Hosking, J.R.M. (1990). L-moments: analysis and estimation of distributions using linear combinations of order statistics. Journal of the Royal Statistical Society, Series B, 52(1), 105-124.",
+            "clause": "Section 3.3 (Gumbel parameter estimation from sample L-moments)",
+            "original_units": "dimensionless L-moment ratios; parameters in sample units"
+          },
+          {
+            "reference_id": "landwehr-1979",
+            "citation": "Landwehr, J.M.; Matalas, N.C.; Wallis, J.R. (1979). Probability weighted moments compared with some traditional techniques in estimating Gumbel parameters and quantiles. Water Resources Research, 15(5), 1055-1064.",
+            "clause": "Unbiased probability weighted moment estimators b_r",
+            "original_units": "sample units"
+          }
+        ],
+        "applicability": [
+          "Frequency analysis of annual maxima samples with at least two observations.",
+          "Parameters are estimated in the canonical SI units of the supplied sample."
+        ],
+        "limitations": [
+          "No goodness-of-fit, confidence, or regional adjustment is attached (M2-T05).",
+          "The validated state is not claimed; milestone validation gates remain pending."
+        ],
+        "validation_case_ids": [
+          "m2t03.gumbel.lmoments_fixture_a",
+          "m2t03.gumbel.return_level_t100",
+          "m2t03.gumbel.analytical_cdf"
+        ],
+        "function": "flood_engine.hydrology.frequency.estimators.fit_gumbel_lmoments"
+      },
+      "contract": {
+        "method_id": "hydrology.frequency.gumbel_lmoments",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "annual_maxima_sample",
+            "quantity": "rainfall_intensity"
+          }
+        ],
+        "outputs": [
+          {"output_id": "location", "quantity": "rainfall_intensity"},
+          {"output_id": "scale", "quantity": "rainfall_intensity"}
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "method_id": "hydrology.frequency.gev_lmoments",
+        "version": "1",
+        "category": "hydrology",
+        "name": "GEV frequency distribution fitted by L-moments",
+        "status": "implemented",
+        "references": [
+          {
+            "reference_id": "hosking-1990",
+            "citation": "Hosking, J.R.M. (1990). L-moments: analysis and estimation of distributions using linear combinations of order statistics. Journal of the Royal Statistical Society, Series B, 52(1), 105-124.",
+            "clause": "Section 3.3 (GEV parameter estimation; rational approximations and Newton scheme for the shape)",
+            "original_units": "dimensionless L-moment ratios; parameters in sample units"
+          },
+          {
+            "reference_id": "landwehr-1979",
+            "citation": "Landwehr, J.M.; Matalas, N.C.; Wallis, J.R. (1979). Probability weighted moments compared with some traditional techniques in estimating Gumbel parameters and quantiles. Water Resources Research, 15(5), 1055-1064.",
+            "clause": "Unbiased probability weighted moment estimators b_r",
+            "original_units": "sample units"
+          }
+        ],
+        "applicability": [
+          "Frequency analysis of annual maxima samples with at least three observations.",
+          "Shape convention follows Hosking (1990); the zero-shape limit is the Gumbel distribution for maxima."
+        ],
+        "limitations": [
+          "Sample L-skewness must lie inside (-1, 1); the Newton branch is capped at 20 iterations.",
+          "No goodness-of-fit, confidence, or regional adjustment is attached (M2-T05)."
+        ],
+        "validation_case_ids": [
+          "m2t03.gev.lmoments_fixture_a",
+          "m2t03.gev.lmoments_fixture_b",
+          "m2t03.gev.newton_fixture_d",
+          "m2t03.gev.analytical_cdf"
+        ],
+        "function": "flood_engine.hydrology.frequency.estimators.fit_gev_lmoments"
+      },
+      "contract": {
+        "method_id": "hydrology.frequency.gev_lmoments",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "annual_maxima_sample",
+            "quantity": "rainfall_intensity"
+          }
+        ],
+        "outputs": [
+          {"output_id": "location", "quantity": "rainfall_intensity"},
+          {"output_id": "scale", "quantity": "rainfall_intensity"},
+          {"output_id": "shape", "quantity": "dimensionless"}
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "method_id": "hydrology.frequency.lognormal_moments",
+        "version": "1",
+        "category": "hydrology",
+        "name": "Lognormal frequency distribution fitted by moments of the log variate",
+        "status": "implemented",
+        "references": [
+          {
+            "reference_id": "chow-1988",
+            "citation": "Chow, V.T.; Maidment, D.R.; Mays, L.W. (1988). Applied Hydrology. McGraw-Hill.",
+            "clause": "Frequency analysis with the lognormal distribution (log-transformed variate moments); return level definition for annual maxima",
+            "original_units": "sample units"
+          }
+        ],
+        "applicability": [
+          "Frequency analysis of strictly positive annual maxima samples with at least two observations.",
+          "Parameters describe ln X over canonical SI magnitudes."
+        ],
+        "limitations": [
+          "No goodness-of-fit, confidence, or regional adjustment is attached (M2-T05).",
+          "The validated state is not claimed; milestone validation gates remain pending."
+        ],
+        "validation_case_ids": [
+          "m2t03.lognormal.moments_fixture_c",
+          "m2t03.lognormal.analytical_cdf"
+        ],
+        "function": "flood_engine.hydrology.frequency.estimators.fit_lognormal_moments"
+      },
+      "contract": {
+        "method_id": "hydrology.frequency.lognormal_moments",
+        "version": "1",
+        "inputs": [
+          {
+            "input_id": "annual_maxima_sample",
+            "quantity": "rainfall_intensity"
+          }
+        ],
+        "outputs": [
+          {"output_id": "log_location", "quantity": "dimensionless"},
+          {"output_id": "log_scale", "quantity": "dimensionless"}
+        ]
+      }
+    }
+  ]
+}

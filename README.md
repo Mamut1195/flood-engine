@@ -1,11 +1,13 @@
 # flood-engine
 
 `flood-engine` is the independent Python package for the future flood
-calculation engine.  This checkout implements the complete M0-T01 foundation
-(tasks I-01 through I-08 with validation tasks V-01 through V-07).  It
-intentionally contains no hydrologic or hydraulic formula, method,
-coefficient, design-code provision, scientific expected value, or worked
-example.
+calculation engine.  This checkout implements the complete M0-T01
+foundation (tasks I-01 through I-08 with validation tasks V-01 through
+V-07) plus the M1 domain tickets and the M2 rainfall pipeline tickets
+closed so far.  Every formula present is sourced: adopted references are
+recorded per method in the `.mampro` specs and the method registry; no
+design-code provision, unsourced coefficient, or invented expected value
+is included, and the design code remains UNKNOWN.
 
 ## Current contract
 
@@ -23,8 +25,10 @@ The current contract declares:
 - Pint and Pydantic **v2** are the only direct runtime dependencies.
 - SI is the declared canonical internal system; accepted input and output
   boundary units remain unknown and are not invented here.
-- Design code, edition, scientific sources, methods, ranges, reference
-  results, and tolerances remain unknown or blocked.
+- Design code and edition remain unknown. Frequency-analysis sources are
+  adopted per `.mampro/11-m2-t03-frequency-spec.md` §1; every other
+  method, range, reference result, and tolerance remains unknown or
+  blocked until its ticket adopts a source.
 
 ## Foundation scope delivered by M0-T01
 
@@ -46,6 +50,7 @@ The current contract declares:
 | M1-T06 | Benchmark harness: runner, foundation cases, `benchmark run` CLI (`.mampro/08-m1-t06-benchmark-spec.md`) |
 | M2-T01 | Raw rainfall series, deterministic QC report, and provenance-carrying aggregation (`.mampro/09-m2-t01-rainfall-qc-spec.md`, `docs/verification/M2-T01.md`) |
 | M2-T02 | Annual maxima extraction with caller-declared water year/completeness recipe and registry entry (`.mampro/10-m2-t02-extremes-spec.md`, `docs/verification/M2-T02.md`) |
+| M2-T03 | Gumbel/GEV/Lognormal distributions with adopted sources (Hosking 1990; Landwehr 1979; Chow 1988), cdf/ppf/return level, and sourced registry entries (`.mampro/11-m2-t03-frequency-spec.md`, `docs/verification/M2-T03.md`) |
 
 ## Reproducible commands
 
@@ -78,8 +83,9 @@ raster/CRS tooling, databases, MAMUT project storage, executable solver
 wrappers, or external solver execution.  The registry loader supports
 canonical JSON only; YAML registry documents produce an explicit
 unsupported-format diagnostic.  The benchmark shell validates manifest
-structure only and executes no case.  Nothing here claims scientific
-accuracy, method support, or reproducibility by hash.
+structure only and executes no case.  The adopted frequency methods carry
+their sources in `.mampro/11-m2-t03-frequency-spec.md`; no other component
+claims scientific accuracy, and reproducibility by hash is not claimed.
 
 ## Runtime and development dependencies
 
