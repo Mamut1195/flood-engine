@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "description": "A structured, immutable, non-scientific domain diagnostic.\n\n``source`` is optional because this foundation has no adopted scientific\nsource. A future method may provide a source or clause explicitly; this\nmodel never invents one from a diagnostic code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/FoundationDiagnosticCode"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "remediation"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "DiagnosticCollection": {
+      "additionalProperties": false,
+      "description": "Ordered immutable diagnostics with a non-suppressing fatal gate.",
+      "properties": {
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "title": "DiagnosticCollection",
+      "type": "object"
+    },
+    "FoundationDiagnosticCode": {
+      "description": "Closed set of stable, non-scientific foundation diagnostic codes.",
+      "enum": [
+        "FE-UNIT-001",
+        "FE-UNIT-002",
+        "FE-REGISTRY-001",
+        "FE-SCHEMA-001",
+        "FE-PROVENANCE-001",
+        "FE-BOUNDARY-001"
+      ],
+      "title": "FoundationDiagnosticCode",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "Closed diagnostic severity vocabulary from the foundation design.",
+      "enum": [
+        "fatal",
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Deterministic QC outcome for one raw rainfall series.\n\nThe report counts findings and carries bounded diagnostics (one per\nfinding category, naming the first offending index). It never mutates the\ninspected series: the frozen input remains byte-for-byte intact.",
+  "properties": {
+    "diagnostics": {
+      "$ref": "#/$defs/DiagnosticCollection",
+      "default": {
+        "diagnostics": []
+      }
+    },
+    "duplicate_timestamp_count": {
+      "title": "Duplicate Timestamp Count",
+      "type": "integer"
+    },
+    "gap_count": {
+      "title": "Gap Count",
+      "type": "integer"
+    },
+    "gaps_evaluated": {
+      "title": "Gaps Evaluated",
+      "type": "boolean"
+    },
+    "is_monotonic": {
+      "title": "Is Monotonic",
+      "type": "boolean"
+    },
+    "is_uniform": {
+      "title": "Is Uniform",
+      "type": "boolean"
+    },
+    "missing_count": {
+      "title": "Missing Count",
+      "type": "integer"
+    },
+    "negative_count": {
+      "title": "Negative Count",
+      "type": "integer"
+    },
+    "observation_count": {
+      "title": "Observation Count",
+      "type": "integer"
+    },
+    "out_of_order_count": {
+      "title": "Out Of Order Count",
+      "type": "integer"
+    },
+    "series_id": {
+      "title": "Series Id",
+      "type": "string"
+    },
+    "sub_step_count": {
+      "title": "Sub Step Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "series_id",
+    "observation_count",
+    "missing_count",
+    "negative_count",
+    "duplicate_timestamp_count",
+    "out_of_order_count",
+    "gap_count",
+    "sub_step_count",
+    "gaps_evaluated",
+    "is_monotonic",
+    "is_uniform"
+  ],
+  "title": "RainfallQCReport",
+  "type": "object"
+}

@@ -19,6 +19,7 @@ EXPECTED_PACKAGE_DIRECTORIES = frozenset(
         "methods",
         "schemas",
         "hydrology",
+        "hydrology/rainfall",
         "hydrology/frequency",
         "hydrology/idf",
         "hydrology/design_storm",

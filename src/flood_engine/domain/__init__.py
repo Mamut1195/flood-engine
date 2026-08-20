@@ -22,6 +22,7 @@ from .missingness import (
 from .origins import Origin, OriginKind, OriginType
 from .parameters import EngineeringParameter
 from .rainfall import RainfallEvent
+from .rainfall_series import RainfallQCReport, RainfallSeries
 from .scenarios import (
     ResolvedScenario,
     Scenario,
@@ -50,6 +51,8 @@ __all__ = [
     "OriginKind",
     "OriginType",
     "RainfallEvent",
+    "RainfallQCReport",
+    "RainfallSeries",
     "ResolvedInputSnapshot",
     "ResolvedScenario",
     "Scenario",

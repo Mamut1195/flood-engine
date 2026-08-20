@@ -44,6 +44,7 @@ The current contract declares:
 | M1-T04 | Complete registry contract (ranges, applicability, function), state rules, and golden loads (`.mampro/06-m1-t04-registry-spec.md`) |
 | M1-T05 | Base entities watershed/rainfall/hydrograph/scenario with schema roots (`.mampro/07-m1-t05-entities-spec.md`) |
 | M1-T06 | Benchmark harness: runner, foundation cases, `benchmark run` CLI (`.mampro/08-m1-t06-benchmark-spec.md`) |
+| M2-T01 | Raw rainfall series, deterministic QC report, and provenance-carrying aggregation (`.mampro/09-m2-t01-rainfall-qc-spec.md`, `docs/verification/M2-T01.md`) |
 
 ## Reproducible commands
 

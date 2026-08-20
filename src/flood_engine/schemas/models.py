@@ -21,6 +21,8 @@ from flood_engine.domain import (
     EngineeringParameter,
     Hydrograph,
     RainfallEvent,
+    RainfallQCReport,
+    RainfallSeries,
     ResolvedScenario,
     Scenario,
     ScenarioOverride,
@@ -49,7 +51,8 @@ from flood_engine.units import CanonicalQuantity, QuantityDisplay
 #: (MethodRange, input ranges, applicability, function pointer).
 #: Bumped to 1.2.0 by M1-T05: new entity roots (watershed, rainfall,
 #: hydrograph, scenario families).
-FOUNDATION_SCHEMA_VERSION = "1.2.0"
+#: Bumped to 1.3.0 by M2-T01: new roots RainfallSeries and RainfallQCReport.
+FOUNDATION_SCHEMA_VERSION = "1.3.0"
 
 #: Root models exported deterministically by ``flood_engine.schemas.export``.
 FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
@@ -68,6 +71,8 @@ FOUNDATION_SCHEMA_MODELS: tuple[type[BaseModel], ...] = (
     Watershed,
     Subbasin,
     RainfallEvent,
+    RainfallSeries,
+    RainfallQCReport,
     Hydrograph,
     Scenario,
     ScenarioOverride,

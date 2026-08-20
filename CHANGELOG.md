@@ -82,6 +82,33 @@ method-registry states (`candidate` through `validated`) once sourced.
 - Import-linter layers amended: `adapters.cli` composes the
   `adapters.benchmarks` adapter (downward dependency; all contracts KEPT).
 
+### Added (M2-T01)
+
+- Raw rainfall observation entity `RainfallSeries`: tz-aware timestamps in
+  supplied order, positional missingness (`None` values), tolerated
+  duplicates/disorder/negatives, and an optional declared `nominal_step`
+  (`.mampro/09-m2-t01-rainfall-qc-spec.md`).
+- Deterministic QC `check_rainfall_series` returning the immutable
+  `RainfallQCReport`: duplicate/out-of-order errors, missing/negative/
+  gap/sub-step warnings, informational note when no nominal step is
+  declared; raw values are never deleted or corrected.
+- Deterministic `aggregate_rainfall_series` helper: integer-multiple
+  window means with a derived provenance node and source-to-derived edge;
+  dirty or indivisible sources are rejected, never cleaned.
+- New `hydrology.rainfall` subpackage; the V-02 topology expectation was
+  extended accordingly (precedent: M1-T06 layer amendment).
+- New schema roots `RainfallSeries` and `RainfallQCReport`;
+  `FOUNDATION_SCHEMA_VERSION` bumped to 1.3.0 (compatible additions).
+- M2-T01 contract suites: entity raw-tolerance rules, QC finding
+  categories, timezone policy, report determinism, aggregation means and
+  rejection paths.
+
+### Notes (M2-T01)
+
+- No interpolation, gap filling, homogenization, or series-to-event
+  conversion was introduced; all findings reuse the closed boundary code
+  `FE-BOUNDARY-001` without extending the diagnostic catalog.
+
 ## [0.1.0] — 2026-08-15
 
 ### Added
