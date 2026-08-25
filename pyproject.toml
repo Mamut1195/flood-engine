@@ -12,6 +12,8 @@ version = "0.1.0"
 description = "Pure in-memory foundation for the flood-engine scientific package."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.12",
