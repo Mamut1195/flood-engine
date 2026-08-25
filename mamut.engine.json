@@ -1,0 +1,84 @@
+{
+  "contract": "mamut-engine/v1",
+  "name": "flood-engine",
+  "display_name": "Motor de Hidrología",
+  "discipline": "hidrologia",
+  "stack": "python",
+  "license": "Apache-2.0",
+  "binding": "in-process",
+  "package": "flood_engine",
+  "version_from": "flood_engine.__version__",
+  "requires_python": ">=3.12,<3.13",
+  "operations": [
+    {
+      "name": "hidrologia.qc_serie_lluvia",
+      "call": "check_rainfall_series",
+      "summary": "Control de calidad determinista de una serie cruda de intensidad de lluvia: cuenta faltantes, negativos, marcas de tiempo duplicadas o fuera de orden, huecos y pasos cortos contra el paso nominal declarado. No borra, no rellena ni corrige un solo valor.",
+      "contract": "flood_engine.contracts.RainfallQCV1",
+      "factors": {},
+      "read_only": true
+    },
+    {
+      "name": "hidrologia.agregacion_serie_lluvia",
+      "call": "aggregate_rainfall_series",
+      "summary": "Reagrega una serie de lluvia limpia y uniforme a un paso más grueso, múltiplo entero del paso nominal, por media aritmética de cada ventana. Rechaza la serie sucia en vez de limpiarla, y nunca trunca una ventana parcial.",
+      "contract": "flood_engine.contracts.RainfallAggregateV1",
+      "factors": {},
+      "read_only": true
+    },
+    {
+      "name": "hidrologia.maximos_anuales",
+      "call": "extract_annual_maxima",
+      "summary": "Extrae un máximo por año hidrológico de una serie cruda, agrupando por el mes de inicio que declara quien llama y aplicando su política de años incompletos (excluir o incluir). Un año sin ningún valor utilizable no produce entrada.",
+      "contract": "flood_engine.contracts.AnnualMaximaV1",
+      "factors": {},
+      "read_only": true
+    },
+    {
+      "name": "hidrologia.ajuste_gumbel",
+      "call": "fit_gumbel_lmoments",
+      "summary": "Ajusta una distribución de Gumbel por L-momentos (Hosking 1990) sobre una muestra de intensidades y devuelve posición y escala. Necesita al menos dos observaciones y una L-escala positiva; no repara una muestra degenerada.",
+      "contract": "flood_engine.contracts.GumbelFitV1",
+      "factors": {},
+      "read_only": true
+    },
+    {
+      "name": "hidrologia.ajuste_gev",
+      "call": "fit_gev_lmoments",
+      "summary": "Ajusta una GEV por L-momentos (Hosking 1990) sobre una muestra de intensidades y devuelve posición, escala y forma, con la aproximación racional y el esquema de Newton de la fuente adoptada. Necesita al menos tres observaciones.",
+      "contract": "flood_engine.contracts.GevFitV1",
+      "factors": {},
+      "read_only": true
+    },
+    {
+      "name": "hidrologia.ajuste_lognormal",
+      "call": "fit_lognormal_moments",
+      "summary": "Ajusta una lognormal por momentos del logaritmo natural de la muestra (Chow, Maidment y Mays 1988) y devuelve media y desvío del log. Toda observación tiene que ser estrictamente positiva.",
+      "contract": "flood_engine.contracts.LognormalFitV1",
+      "factors": {},
+      "read_only": true
+    }
+  ],
+  "does_not": [
+    "no calcula curvas IDF ni ajusta sus parámetros: el namespace idf existe y está vacío",
+    "no construye tormentas de diseño ni hietogramas sintéticos: el namespace design_storm existe y está vacío",
+    "no calcula tiempo de concentración por ninguna fórmula: el namespace concentration_time existe y está vacío",
+    "no calcula pérdidas ni abstracción inicial (número de curva, Horton, Green-Ampt): el namespace losses existe y está vacío",
+    "no transforma lluvia en escorrentía: el namespace runoff existe y está vacío",
+    "no arma hidrogramas unitarios ni sintéticos: el namespace hydrographs existe y está vacío",
+    "no hace tránsito de hidrogramas por cauce ni por embalse (Muskingum, Puls): el namespace routing existe y está vacío",
+    "no resuelve hidráulica de canal abierto: no tiene Manning, ni tirante normal, ni tirante crítico, ni Froude; el namespace open_channel existe y está vacío",
+    "no dimensiona ni verifica estructuras hidráulicas (alcantarillas, vertederos, sumideros): el namespace structures existe y está vacío",
+    "no calibra parámetros contra observaciones: el namespace calibration existe y está vacío",
+    "no propaga incertidumbre ni da intervalos de confianza sobre un ajuste: el namespace uncertainty existe y está vacío",
+    "no tiene ni una sola función hidráulica, y por eso su disciplina es hidrologia y no hidraulica",
+    "no conoce ninguna norma ni tabla regional: no trae rugosidades, ni períodos de retorno de diseño, ni coeficientes de escorrentía",
+    "no lee ni escribe archivos: no abre estaciones, ni CSV, ni base de datos; la serie entra como dato y el resultado vuelve como dato",
+    "no imputa ni interpola: una serie con faltantes se diagnostica, nunca se completa",
+    "no ordena ni deduplica una serie: los duplicados y el desorden son hallazgos de QC, no correcciones",
+    "no elige la distribución de frecuencia por bondad de ajuste: quien llama nombra Gumbel, GEV o lognormal",
+    "no extrae excedencias sobre umbral (POT): la única receta de extracción que conoce es máximos anuales",
+    "no convierte unidades en la frontera: toda cantidad entra y sale en SI canónico, con su tipo de magnitud declarado",
+    "ninguna de sus seis operaciones reproduce todavía un ejemplo resuelto de norma o de libro con la fuente citada: los valores esperados de sus pruebas se derivaron por un camino de cálculo independiente (docs/verification/M2-T03.md), que es riguroso pero no es lo mismo"
+  ]
+}
